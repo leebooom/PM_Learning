@@ -1,0 +1,1186 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://modao.cc"><title>移动端-豆包-演示</title></head><body><style data-mb-generated>@font-face {
+  font-family: 'PingFangSC';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PingFangSC-Regular'), local('PingFang SC Regular'), local('.PingFangSC-Regular'), local('.PingFang SC Regular'), local('PingFangSC'), local('PingFang SC'), url('https://cdn-release.modao.cc/fonts/zh-CN/PingFangSC/Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Oswald-Regular'), local('Oswald Regular'), local('.Oswald-Regular'), local('.Oswald Regular'), local('Oswald'), url('https://cdn-release.modao.cc/fonts/en/Oswald/Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  src: local('Oswald-Semibold'), local('Oswald Semibold'), local('.Oswald-Semibold'), local('.Oswald Semibold'), url('https://cdn-release.modao.cc/fonts/en/Oswald/SemiBold.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Raleway-Regular'), local('Raleway Regular'), local('.Raleway-Regular'), local('.Raleway Regular'), local('Raleway'), url('https://cdn-release.modao.cc/fonts/en/Raleway/Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SFUIText';
+  font-style: normal;
+  font-weight: 400;
+  src: local('SFUIText-Regular'), local('SF UI Text Regular'), local('.SFUIText-Regular'), local('.SF UI Text Regular'), local('SFUIText'), local('SF UI Text'), url('https://cdn-release.modao.cc/fonts/sf-ui/Text-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+    box-sizing: border-box;
+  }
+  :not(input) {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    background-color: #EFEFEF;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    color: rgb(82, 94, 113);
+    font-family: -apple-system, "SF UI Text", "Helvetica Neue", Arial,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "WenQuanYi Zen Hei", sans-serif;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  .mb-wrapper,
+  .mb-icon {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+  }
+  p {
+    margin: 0;
+  }
+  .mb-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .mb-document,
+  main.mb-page {
+    position: relative;
+  }
+  main.mb-page {
+    box-sizing: border-box;
+  }
+  .mb-canvas {
+    position: relative;
+    overflow: hidden;
+  }
+  .mb-route-canvas[hidden] {
+    display: none !important;
+  }
+  .mb-page-directory {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483646;
+    width: 180px;
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+    border: 1px solid rgba(0, 18, 38, 0.15);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 4px 12px rgba(0, 18, 38, 0.12);
+    color: #415058;
+  }
+  .mb-page-directory.mb-collapsed {
+    width: 34px;
+    height: 34px;
+    max-height: none;
+  }
+  .mb-page-directory-details {
+    width: 100%;
+  }
+  .mb-page-directory-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    padding-right: 30px;
+    cursor: grab;
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+    touch-action: none;
+  }
+  .mb-page-directory-count {
+    display: inline-flex;
+    gap: 3px;
+    color: #737982;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+  .mb-page-directory-title:active {
+    cursor: grabbing;
+  }
+  .mb-page-directory-title::-webkit-details-marker {
+    display: none;
+  }
+  .mb-page-directory-title::after {
+    position: absolute;
+    top: 50%;
+    right: 11px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: '';
+    transform: translateY(-65%) rotate(45deg);
+    transition: transform 120ms ease;
+  }
+  .mb-page-directory-details:not([open]) .mb-page-directory-title::after {
+    transform: translateY(-35%) rotate(-45deg);
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-title {
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    padding: 0;
+    font-size: 0;
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-title::after {
+    right: 12px;
+  }
+  .mb-page-directory.mb-collapsed .mb-page-directory-label,
+  .mb-page-directory.mb-collapsed .mb-page-directory-count {
+    display: none;
+  }
+  .mb-page-directory-list {
+    max-height: calc(100vh - 82px);
+    overflow: auto;
+    border-top: 1px solid rgba(0, 18, 38, 0.1);
+    padding: 4px;
+  }
+  .mb-page-directory-link {
+    width: 100%; border: 0; background: transparent; font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    padding: 6px 8px;
+    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mb-page-directory-index {
+    flex: 0 0 18px;
+    color: #8b919a;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .mb-page-directory-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mb-page-directory-link:hover { background: rgba(22, 132, 252, 0.08); }
+  .mb-page-directory-link.mb-active {
+    background: rgba(22, 132, 252, 0.12);
+    color: #1684fc;
+  }
+  .mb-overlay {
+    position: fixed;
+    z-index: 2147483647;
+  }
+  .mb-runtime-overlay-root {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+  }
+  .mb-runtime-overlay-root > * { pointer-events: auto; }
+  .mb-runtime-overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+  }
+  .mb-runtime-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    pointer-events: auto;
+  }
+  .mb-overlay-border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .mb-node {
+    position: absolute;
+    transform-origin: center center;
+  }
+  .mb-container-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  .mb-container-content.mb-isClipContent {
+    overflow: hidden;
+  }
+  .mb-rich-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+    word-wrap: break-word;
+  }
+  .mb-wButton,
+  .mb-wIconButton {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .mb-button-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-icon-right {
+    flex-direction: row-reverse;
+  }
+  .mb-button-icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .mb-button-icon + .mb-rich-text {
+    padding: 0 !important;
+    width: fit-content !important;
+  }
+  .mb-icon-svg.mb-fill {
+    fill: currentColor;
+  }
+  .mb-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    -webkit-user-drag: none;
+  }
+  .mb-wImage > .mb-image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    user-select: none;
+  }
+  .mb-image {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+  .mb-form-control {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 8px;
+    border: 0;
+    border-radius: inherit;
+    outline: 0;
+    background: inherit;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+  }
+  .mb-selection-control {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    align-content: space-between;
+  }
+  .mb-selection-option {
+    display: flex;
+    position: relative;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mb-selection-option input {
+    appearance: none;
+    flex: none;
+    margin: 0 8px 0 0;
+    border: 1px solid;
+    background-clip: content-box;
+    cursor: pointer;
+    width: 1em;
+    height: 1em;
+  }
+  .mb-selection-option input[type='radio'] {
+    border-radius: 50%;
+  }
+  .mb-selection-option input[type='checkbox'] {
+    border-radius: 12.5%;
+    background-clip: border-box;
+  }
+  .mb-selection-option input.mb-checked[type='radio'] {
+    padding: calc(1em / 5.3);
+  }
+  .mb-chart-data {
+    width: 100%;
+    height: 100%;
+  }
+  .mb-tooltip {
+    overflow: visible;
+  }
+  .mb-tooltip-arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    left: 50%;
+    bottom: -5px;
+    transform: rotate(45deg);
+    background: inherit;
+  }
+  .mb-tooltip-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .mb-switch-control {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .mb-switch-control > input {
+    position: absolute;
+    opacity: 0;
+  }
+  .mb-switch-track {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #c7c7cc;
+  }
+  .mb-switch-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    height: calc(100% - 4px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #0003;
+  }
+  .mb-status-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  .mb-file-input,
+  .mb-media,
+  .mb-audio-control,
+  .mb-slider-control,
+  .mb-webpage-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .mb-map-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(30deg, transparent 48%, #dce3dc 49% 51%, transparent 52%),
+      linear-gradient(-30deg, #eef2ed 48%, #dce3dc 49% 51%, #eef2ed 52%);
+    background-size: 36px 36px;
+  }
+  .mb-map-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: #e44335;
+    font-size: 24px;
+    transform: translate(-50%, -50%);
+  }
+  .mb-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+  }
+  .mb-table td {
+    border: 1px solid #d9dde3;
+    padding: 4px;
+  }
+  .mb-search-control,
+  .mb-stepper-control,
+  .mb-pagination,
+  .mb-segmented,
+  .mb-tabs-list {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+  }
+  .mb-search-control {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .mb-search-control input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+  }
+  .mb-stepper-control > * {
+    display: grid;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-stepper-control output {
+    flex: 1;
+  }
+  .mb-menu ul {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mb-menu li {
+    flex: 1;
+  }
+  .mb-menu button {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .mb-collapse {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+  }
+  .mb-collapse summary {
+    padding: 6px;
+  }
+  .mb-shape-svg,
+  .mb-line-svg,
+  .mb-arrow-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .mb-shape-svg polygon {
+    fill: currentColor;
+  }
+  .mb-line-svg line,
+  .mb-arrow-svg line {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .mb-arrow-svg marker path {
+    fill: currentColor;
+  }
+  .mb-placeholder-content {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-code-content,
+  .mb-markdown-content {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: auto;
+    padding: 8px;
+    white-space: pre-wrap;
+  }
+  .mb-keyboard-keys {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px;
+  }
+  .mb-keyboard-keys kbd {
+    display: grid;
+    flex: 1 0 8%;
+    place-items: center;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 1px 1px #0003;
+  }
+  .mb-swimlane-title {
+    height: 28px;
+    padding: 4px;
+    border-bottom: 1px solid currentColor;
+  }
+  .mb-flow-label {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+  .mb-tree-list,
+  .mb-mind-list {
+    margin: 0;
+    padding: 8px 8px 8px 24px;
+  }
+  .mb-graph-surface {
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#aeb4bc 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+  .mb-tree-node.mb-wLr {
+    background:rgba(255, 140, 25, 0.15) !important;
+    border:1px solid #FF8C19 !important;
+  }
+
+  .mb-tree-node[hidden] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mb-canClickableHighWidget {
+    cursor: pointer;
+  }
+
+  @keyframes mbInteractionHighlightFlash {
+    0%, 100% { outline-color: transparent; background-color:transparent;}
+    20%, 60% { outline-color: #ff8c19; background-color:rgba(255, 140, 25, 0.15);}
+    40%, 80% { outline-color: rgba(255, 140, 25, 0.18); }
+  }
+  .mb-interaction-highlight {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    animation: mbInteractionHighlightFlash ease-in-out 0.6s;
+  }
+  .mb-interaction-highlight-root {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(222, 224, 226);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 18, 38, 0.3);
+  }
+.mb-rResCanvas > .mb-canvas-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      contain: layout;
+      display: flex;
+      flex-direction: column;
+    }
+    .mb-rResCanvas > .mb-canvas-viewport > .mb-container-content {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .mb-rResCanvas > .mb-canvas-viewport > .mb-container-content.mb-isClipContent { overflow: hidden; }
+.mb-iPhoneX-StatusBar {
+    display:flex;width:100%;height:100%;align-items:center;
+    justify-content:center;padding:0 14px;
+  }
+  .mb-iPhoneX-StatusBar .mb-StatusBarTime {
+    width:54px;margin-right:auto;margin-left:7px;
+    justify-content:center;font-size:14px;font-weight:600;
+  }
+  .mb-iPhoneX-StatusBar .mb-StatusBarSignal { margin-left:auto; }
+  .mb-iPhoneX-StatusBar .mb-StatusBarSignal,
+  .mb-iPhoneX-StatusBar .mb-StatusBarWifi { margin-right:.4em; }
+  .mb-iPhoneX-StatusBar .mb-status-icon { display:block; }
+.mb-wIcon .mb-svg-icon-path-icon { width:100%;height:100%;vertical-align:top; }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill { fill:var(--mb-icon-fill); }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [fill]:not([fill='none']) {
+    fill:var(--mb-icon-fill);stroke:none;
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [stroke]:not([stroke='none']) {
+    stroke:var(--mb-icon-fill);fill:none;
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [fill='none'][stroke] {
+    fill:none;stroke:var(--mb-icon-fill);
+  }
+  .mb-wIcon .mb-svg-icon-path-icon.mb-fill g [stroke='none'][fill] {
+    stroke:none;fill:var(--mb-icon-fill);
+  }
+.mb-rich-text p,.mb-rich-text h1,.mb-rich-text h2,.mb-rich-text h3,
+  .mb-rich-text h4,.mb-rich-text h5,.mb-rich-text h6,
+  .mb-rich-text blockquote,.mb-rich-text pre { margin-top:0; }
+  .mb-rich-text > :last-child { margin-bottom:0; }
+
+  .mb-code-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+.mb-s-1mkm6w5{background:rgba(255,255,255,1);border-radius:0px}.mb-s-1340zf0{border-radius:0px;display:flex;align-items:center;justify-content:center}.mb-s-1s7xtub{background:rgba(255,255,255,1);border-color:rgba(239,239,239,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:12px}.mb-s-1q8qhca{color:#101010;font-family:SFUIText;font-size:16px;font-weight:400;font-style:normal;line-height:23px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;align-items:flex-start;justify-content:flex-start;white-space:pre}.mb-rs-1jubbvj{line-height:28px}.mb-rs-18nf16q{line-height:23px}.mb-rs-1h6xaps{font-family:SFUIText;font-size:16px;line-height:23px}</style><svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="mb-svg-5ccqx" viewBox="0 0 32 32"><g><path d="M22.757 16.257c-0.060 0.252-0.185 0.47-0.356 0.641l-10.685 10.685c-0.521 0.521-1.365 0.521-1.886 0s-0.521-1.365 0-1.886l9.746-9.746-9.745-9.745c-0.521-0.521-0.521-1.365 0-1.886s1.365-0.521 1.886 0l10.685 10.685c0.339 0.339 0.458 0.816 0.355 1.251z"></path></g></symbol></defs></svg><div class="mb-document"><main id="mb-1grwbv3" class="mb-page" data-mb-cid="rbpVcWAbuHX3bBbO4" data-mb-type="rResBunch" hidden style="width:402px;height:874px;--mb-sticky-header-height:54px;--mb-sticky-footer-height:34px;--mb-overview-row-height:874px;overflow-x:hidden;overflow-y:overlay;margin:0 auto"><div data-mb-cid="rcVcWAbuIQgonzDK" data-mb-type="rResCanvas" id="mb-1q1ha0p" class="mb-tree-node mb-rResCanvas mb-route-canvas mb-s-1mkm6w5" style="position:absolute;left:0;top:0;width:402px;height:874px;z-index:5;margin:0" data-mb-route="#%E9%A1%B5%E9%9D%A2%201" hidden><div class="mb-canvas-viewport" style="background:rgba(255,255,255,1)"><div class="mb-container-content mb-isClipContent" style="background:rgba(255,255,255,1)"><div data-mb-cid="VcWAbuJseFmD5p" data-mb-type="wIphoneXSB" id="mb-1a6nyaf" class="mb-tree-node mb-wIphoneXSB" style="position:absolute;left:0px;top:0px;width:402px;height:54px;z-index:6;background:rgba(248,248,248,1);color:rgba(16,16,16,1);font-family:PingFangSC;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-decoration:none;align-items:center;justify-content:center"><div class="mb-iPhoneX-StatusBar" style="color:rgba(16,16,16,1);background:rgba(248,248,248,1)"><div class="mb-StatusBarTime">12:00</div><div class="mb-StatusBarSignal"><svg class="mb-status-icon" width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><path d="M1.25 6.5h1a1 1 0 0 1 1 1V10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1zM5.75 5h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm4.5-2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.5-2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="currentColor"/></svg></div><div class="mb-StatusBarWifi"><svg class="mb-status-icon" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8.007 2.787a8.64 8.64 0 0 1 5.953 2.379c.12.118.314.116.433-.004l1.156-1.166a.322.322 0 0 0-.003-.456 10.897 10.897 0 0 0-15.08 0 .322.322 0 0 0-.003.456L1.62 5.162c.119.12.312.122.433.004a8.641 8.641 0 0 1 5.954-2.379zm0 3.796c1.217 0 2.391.452 3.294 1.27a.31.31 0 0 0 .433-.006l1.155-1.167a.322.322 0 0 0-.005-.459 7.16 7.16 0 0 0-9.752 0 .322.322 0 0 0-.005.46l1.155 1.166a.31.31 0 0 0 .433.006 4.907 4.907 0 0 1 3.292-1.27zm2.219 2.784a.314.314 0 0 0-.01-.457 3.422 3.422 0 0 0-4.42 0 .314.314 0 0 0-.009.457l1.998 2.016a.312.312 0 0 0 .443 0l1.998-2.016z" fill="currentColor"/></svg></div><div class="mb-StatusBarBattery"><svg class="mb-status-icon" width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><path d="M2.667 1.333C1.747 1.333 1 2.08 1 3v6c0 .92.746 1.667 1.667 1.667h16.666C20.253 10.667 21 9.92 21 9V3c0-.92-.746-1.667-1.667-1.667H2.667zm0-1h16.666A2.667 2.667 0 0 1 22 3v6a2.667 2.667 0 0 1-2.667 2.667H2.667A2.667 2.667 0 0 1 0 9V3A2.667 2.667 0 0 1 2.667.333z" fill="currentColor" opacity=".35"/><path d="M23 4v4a2.17 2.17 0 0 0 0-4" fill="currentColor" opacity=".4"/><rect fill="currentColor" x="2" y="2.333" width="18" height="7.333" rx="1.333"/></svg></div></div></div><div data-mb-cid="VcWEP68G4qEWJ7" data-mb-type="wLine" id="mb-q9zhyt" class="mb-tree-node mb-wLine" style="position:absolute;left:17.99px;top:71px;width:25px;height:1px;z-index:9;pointer-events:none"><div class="mb-geometry-container"><svg class="mb-vector" viewBox="0 0 25 1" preserveAspectRatio="none" style="filter:none" aria-hidden="true"><g><defs></defs><path d="M 0 0.5 L 25 0.5" fill="none" stroke="rgba(0,0,0,1)" stroke-width="2" stroke-dasharray="" /></g></svg></div></div><div data-mb-cid="VcWEP68GVcWGAgcIPWu3dC" data-mb-type="wLine" id="mb-13tqhdw" class="mb-tree-node mb-wLine" style="position:absolute;left:18px;top:82px;width:25px;height:1px;z-index:10;pointer-events:none"><div class="mb-geometry-container"><svg class="mb-vector" viewBox="0 0 25 1" preserveAspectRatio="none" style="filter:none" aria-hidden="true"><g><defs></defs><path d="M 0 0.5 L 25 0.5" fill="none" stroke="rgba(0,0,0,1)" stroke-width="2" stroke-dasharray="" /></g></svg></div></div><div id="mb-ry3qlr" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:134px;top:64px;width:134px;height:31px;z-index:11;color:#101010;font-family:PingFangSC;font-size:20px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:hidden;align-items:center;justify-content:flex-start;white-space:break-spaces" data-mb-cid="VcWGLOmIzQjSA1" data-mb-type="wRichText"><p class="mb-rs-1jubbvj"><span style="font-size:20px;line-height:28px">豆包</span></p></div><div data-mb-cid="VcWJuH7EWWTwN3" data-mb-type="wIcon" id="mb-5zzf16" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:297px;top:67px;width:24px;height:24px;z-index:12"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:24px;min-height:24px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path></g></svg></span></div><div data-mb-cid="VcWKFYYcb4hZzf" data-mb-type="wIcon" id="mb-mlztq9" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:350px;top:67px;width:24px;height:24px;z-index:13"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:24px;min-height:24px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><g><rect width="48" height="48" fill="white" fill-opacity="0.01"></rect><path d="M31 24V11C31 7.13401 27.866 4 24 4C20.134 4 17 7.13401 17 11V24C17 27.866 20.134 31 24 31C27.866 31 31 27.866 31 24Z" stroke="#333" stroke-width="4" stroke-linejoin="round"></path><path d="M9 23C9 31.2843 15.7157 38 24 38C25.7532 38 27.4361 37.6992 29 37.1465M39 23C39 25.1333 38.5547 27.1626 37.7519 29" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 38V44" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M42 42L6 6" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span></div><div id="mb-6wshpq" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:61px;top:289px;width:280px;height:39px;z-index:14;color:#101010;font-family:Oswald;font-size:28px;font-weight:400;font-style:normal;line-height:39px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:flex-start;white-space:pre" data-mb-cid="VcWKbpeBBrJjDI" data-mb-type="wRichText"><p style="line-height:39px"><span style="font-family:Oswald;font-size:28px;font-weight:600;line-height:39px">有什么我能帮你的吗？</span></p></div><div data-mb-cid="VcWMwROk7m3XuT" data-mb-type="wRect" id="mb-x8254f" class="mb-tree-node mb-wRect" style="position:absolute;left:52px;top:359px;width:298px;height:60px;z-index:15;background:rgba(206,206,206,1);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:30px;box-shadow:0px 6px 18px 0px rgba(154,154,154,0.4)"></div><div data-mb-cid="VcWObgwvPL0XGy" data-mb-type="wRect" id="mb-rlne72" class="mb-tree-node mb-wRect" style="position:absolute;left:61px;top:366px;width:140px;height:47px;z-index:16;background:rgba(255,255,255,1);border-color:rgba(187,187,187,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:30px"></div><div id="mb-1objx67" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:111px;top:374px;width:40px;height:30px;z-index:17;color:#101010;font-family:Oswald;font-size:20px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:flex-start;white-space:pre" data-mb-cid="VcWOrS1VNMG17k" data-mb-type="wRichText"><p class="mb-rs-1jubbvj"><span style="font-family:Raleway;font-size:20px;font-weight:400;line-height:28px">对话</span></p></div><div id="mb-1dwm9dc" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:248px;top:374px;width:40px;height:28px;z-index:18;color:rgba(154,154,154,1);font-family:Raleway;font-size:20px;font-weight:400;font-style:normal;line-height:28px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:flex-start;white-space:pre" data-mb-cid="VcWP9sVOOHgckH" data-mb-type="wRichText"><p class="mb-rs-1jubbvj"><span style="font-family:Raleway;font-size:20px;line-height:28px">工作</span></p></div><div id="mb-15frraj" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:18px;top:497px;width:56px;height:20px;z-index:19;color:rgba(154,154,154,1);font-family:Raleway;font-size:14px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:center;justify-content:flex-start;white-space:pre" data-mb-cid="VcWPbkx5PXf1ev" data-mb-type="wRichText"><p style="line-height:20px"><span style="color:rgba(154,154,154,1);font-family:Raleway;font-size:14px;line-height:20px">为你推荐</span></p></div><div data-mb-cid="VcWPu2MYWRpl7c" data-mb-type="wRect" id="mb-v0hjkn" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:527px;width:303px;height:44px;z-index:20"></div><div id="mb-1kvddu9" class="mb-tree-node mb-wRichText mb-rich-text mb-h-center" style="position:absolute;left:23px;top:538px;width:298px;height:23px;z-index:21;color:rgba(0,0,0,1);font-family:Raleway;font-size:16px;font-weight:400;font-style:normal;line-height:23px;letter-spacing:0px;text-align:center;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:hidden;align-items:center;justify-content:flex-start;white-space:break-spaces" data-mb-cid="VcWQOE7BnMcBIU" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span style="color:rgba(0,0,0,1);font-family:SFUIText;font-size:16px;font-weight:400;line-height:23px">资讯：鸿蒙系统中国份额已超过苹果iOS</span></p></div><div data-mb-cid="VcWPu2MYVcWRhSSejUmEBj" data-mb-type="wRect" id="mb-1mkndpk" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:581px;width:303px;height:44px;z-index:22"></div><div data-mb-cid="VcWPu2MYVcWRi3QWXS4UJo" data-mb-type="wRect" id="mb-u433dz" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:635px;width:303px;height:44px;z-index:21"></div><div data-mb-cid="VcWPu2MYVcWRllSzGV3xo4" data-mb-type="wRect" id="mb-g8osm2" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:689px;width:303px;height:44px;z-index:21"></div><div id="mb-1u362cz" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left" style="position:absolute;left:30px;top:592px;width:255px;height:23px;z-index:23;color:#101010;font-family:PingFangSC;font-size:16px;font-weight:400;font-style:normal;line-height:23px;letter-spacing:0px;text-align:left;text-decoration:none;writing-mode:horizontal-tb;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;overflow:visible;align-items:flex-start;justify-content:flex-start;white-space:pre" data-mb-cid="VcXLlLxaOP532I" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span style="font-family:SFUIText;font-size:16px;font-weight:400;line-height:23px">一吨100元和100吨1元哪</span><span style="font-family:SFUIText;font-size:16px;font-weight:400;line-height:20px">个更值钱？</span></p></div><div id="mb-oprwxe" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:30px;top:646px;width:128px;height:23px;z-index:24;overflow:visible" data-mb-cid="VcXM26VSqanWqL" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span class="mb-rs-1h6xaps">如何减少面部脂肪</span></p></div><div id="mb-1ndxeze" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:30px;top:700px;width:288px;height:23px;z-index:25;overflow:visible" data-mb-cid="VcXMG8g5TrsANx" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span class="mb-rs-1h6xaps">为什么“颜值”在现代社会变得如此重要？</span></p></div><div data-mb-cid="VcWPu2MYVcXMVpvqzlpFtj" data-mb-type="wRect" id="mb-1iehlfh" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:689px;width:303px;height:44px;z-index:22"></div><div data-mb-cid="VcWPu2MYVcXMYMslFjflPr" data-mb-type="wRect" id="mb-1jndfpd" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:18px;top:750px;width:93px;height:44px;z-index:23"></div><div data-mb-cid="VcWPu2MYVcXMfejPxcJYtN" data-mb-type="wRect" id="mb-su6ez5" class="mb-tree-node mb-wRect" style="position:absolute;left:35px;top:811px;width:332px;height:54px;z-index:26;background:rgba(255,255,255,1);border-color:rgba(239,239,239,1);border-style:solid;border-width:1px 1px 1px 1px;border-radius:51px;box-shadow:0px 2px 6px 0px rgba(206,206,206,0.4)"></div><div id="mb-2l4f7w" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:48px;top:761px;width:32px;height:23px;z-index:28;overflow:visible" data-mb-cid="VcXMnmNaDZKhIW" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span class="mb-rs-1h6xaps">对话</span></p></div><div data-mb-cid="VcXNPoIvwPZHQY" data-mb-type="wIcon" id="mb-e31g0h" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:27px;top:764px;width:16px;height:16px;z-index:29"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><g><path d="M9.721 27.765l-7.055 1.568 1.568-7.055c-0.987-1.811-1.568-3.967-1.568-6.259 0-0.007 0-0.014 0-0.021v0.001c0-7.364 5.969-13.333 13.333-13.333s13.333 5.969 13.333 13.333-5.969 13.333-13.333 13.333c-0.006 0-0.013 0-0.020 0-2.291 0-4.447-0.581-6.329-1.603l0.070 0.035zM10.108 24.948l0.871 0.467c1.447 0.788 3.169 1.252 4.999 1.252 0.008 0 0.016 0 0.023-0h-0.001c5.891 0 10.667-4.776 10.667-10.667s-4.776-10.667-10.667-10.667c-5.891 0-10.667 4.776-10.667 10.667v0c0 1.779 0.433 3.491 1.253 5.021l0.465 0.871-0.873 3.929 3.929-0.873z"></path></g></svg></span></div><div data-mb-cid="VcXNd809y6lw4P" data-mb-type="wIcon" id="mb-1npxt7h" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:85px;top:764px;width:16px;height:16px;z-index:30"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(154,154,154,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><use href="#mb-svg-5ccqx"></use></svg></span></div><div data-mb-cid="VcWPu2MYVcXNlDViczXxK5" data-mb-type="wRect" id="mb-jqclud" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:123px;top:750px;width:112px;height:44px;z-index:31"></div><div id="mb-u424s0" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:147px;top:761px;width:64px;height:23px;z-index:32;overflow:visible" data-mb-cid="VcXNquIhLkTW96" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span class="mb-rs-1h6xaps">选择项目</span></p></div><div data-mb-cid="VcXO5SzIIcC09p" data-mb-type="wIcon" id="mb-18xnk1w" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:126px;top:764px;width:16px;height:16px;z-index:33"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><g><path d="M5 8C5 6.89543 5.89543 6 7 6H19L24 12H41C42.1046 12 43 12.8954 43 14V40C43 41.1046 42.1046 42 41 42H7C5.89543 42 5 41.1046 5 40V8Z" fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round"></path><path d="M43 22H5" stroke="#333" stroke-width="4" stroke-linejoin="round"></path><path d="M5 16V28" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M43 16V28" stroke="#333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span></div><div data-mb-cid="VcXNd809VcXO9B3FJ3t68j" data-mb-type="wIcon" id="mb-1w4dzmo" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:216px;top:764px;width:16px;height:16px;z-index:34"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(154,154,154,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><use href="#mb-svg-5ccqx"></use></svg></span></div><div data-mb-cid="VcWPu2MYVcXODr0KQMU6br" data-mb-type="wRect" id="mb-tqzzh4" class="mb-tree-node mb-wRect mb-s-1s7xtub" style="position:absolute;left:247px;top:750px;width:103px;height:44px;z-index:24"></div><div data-mb-cid="VcXPCqJspdCNTm" data-mb-type="wIcon" id="mb-1wgwk5b" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:252px;top:764px;width:16px;height:16px;z-index:35"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><g><path d="M9.444 5.332c-0.023 0-0.044 0.002-0.068 0.002-0.745 0.032-1.653 0.59-2.773 1.71-4.471 4.473 4.368 13.417 4.459 13.508 0.091 0.087 9.029 8.935 13.508 4.457 1.12-1.12 1.678-2.027 1.71-2.772 0.027-0.688-0.373-1.406-1.303-2.336-0.921-0.923-1.691-1.358-2.331-1.3-0.585 0.057-1.209 0.572-1.854 1.534-0.581 0.974-1.385 1.271-1.95 1.34-1.472 0.188-3.212-0.827-5.545-3.159-2.334-2.336-3.339-4.098-3.159-5.543 0.069-0.567 0.364-1.369 1.378-1.977 0.924-0.62 1.44-1.244 1.497-1.829 0.060-0.624-0.377-1.408-1.301-2.332-0.896-0.896-1.6-1.303-2.267-1.303zM21.481 28.058c-5.348 0-11.353-5.925-11.676-6.249-0.418-0.42-10.174-10.306-4.459-16.021 1.47-1.47 2.727-2.18 3.957-2.229 1.644-0.062 2.853 1.008 3.664 1.82 1.337 1.335 1.931 2.567 1.813 3.762-0.114 1.156-0.869 2.188-2.315 3.157-0.464 0.279-0.542 0.516-0.565 0.693-0.057 0.469 0.21 1.625 2.652 4.069 2.441 2.439 3.596 2.699 4.069 2.652 0.178-0.023 0.414-0.103 0.668-0.528 0.994-1.483 2.027-2.24 3.182-2.352 1.179-0.133 2.423 0.473 3.76 1.812 0.812 0.812 1.888 2.076 1.822 3.666-0.052 1.228-0.759 2.485-2.229 3.956-1.289 1.289-2.789 1.792-4.345 1.792z"></path></g></svg></span></div><div id="mb-1xyjrfk" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:273px;top:761px;width:48px;height:23px;z-index:36;overflow:visible" data-mb-cid="VcXPJDYc6pSERl" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span class="mb-rs-1h6xaps">打电话</span></p></div><div data-mb-cid="VcXNd809VcXPNA9dk6LwaR" data-mb-type="wIcon" id="mb-i0zqh3" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:325px;top:764px;width:16px;height:16px;z-index:35"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:16px;min-height:16px;--mb-icon-fill:rgba(154,154,154,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><use href="#mb-svg-5ccqx"></use></svg></span></div><div data-mb-cid="VcXRuDcYK0jDzb" data-mb-type="wIcon" id="mb-1np8fo" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:56px;top:826px;width:24px;height:24px;z-index:37"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:24px;min-height:24px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><g><path d="M13.104 6.667l-2.667 2.667h-5.104v16h21.333v-16h-5.104l-2.667-2.667h-5.792zM12 4h8l2.667 2.667h5.333c0.736 0 1.333 0.597 1.333 1.333v0 18.667c0 0.736-0.597 1.333-1.333 1.333v0h-24c-0.736 0-1.333-0.597-1.333-1.333v0-18.667c0-0.736 0.597-1.333 1.333-1.333v0h5.333l2.667-2.667zM16 24c-4.050 0-7.333-3.283-7.333-7.333s3.283-7.333 7.333-7.333v0c4.050 0 7.333 3.283 7.333 7.333s-3.283 7.333-7.333 7.333v0zM16 21.333c2.577 0 4.667-2.089 4.667-4.667s-2.089-4.667-4.667-4.667v0c-2.577 0-4.667 2.089-4.667 4.667s2.089 4.667 4.667 4.667v0z"></path></g></svg></span></div><div id="mb-1o6tx43" class="mb-tree-node mb-wRichText mb-rich-text mb-h-left mb-s-1q8qhca" style="position:absolute;left:94px;top:827px;width:143px;height:23px;z-index:38;overflow:visible" data-mb-cid="VcXS1s337M5PNo" data-mb-type="wRichText"><p class="mb-rs-18nf16q"><span style="color:rgba(190,190,190,1);font-family:SFUIText;font-size:16px;line-height:23px">发消息或按住说话...</span></p></div><div data-mb-cid="VcXSMbqFmKvqg7" data-mb-type="wIcon" id="mb-1w45io4" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:276px;top:826px;width:24px;height:24px;z-index:39"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:24px;min-height:24px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><g><rect width="48" height="48" fill="white" fill-opacity="0.01"></rect><path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="none" stroke="#333" stroke-width="4"></path><path d="M30 18V30" stroke="#333" stroke-width="4" stroke-linecap="round"></path><path d="M36 22V26" stroke="#333" stroke-width="4" stroke-linecap="round"></path><path d="M18 18V30" stroke="#333" stroke-width="4" stroke-linecap="round"></path><path d="M12 22V26" stroke="#333" stroke-width="4" stroke-linecap="round"></path><path d="M24 14V34" stroke="#333" stroke-width="4" stroke-linecap="round"></path></g></svg></span></div><div data-mb-cid="VcXSYCgjekygid" data-mb-type="wIcon" id="mb-1e5pfcr" class="mb-tree-node mb-wIcon mb-s-1340zf0" style="position:absolute;left:317px;top:822px;width:32px;height:32px;z-index:40"><span class="mb-icon mb-svg-icon-wrap" style="position:relative;display:block;width:100%;height:100%;min-width:32px;min-height:32px;--mb-icon-fill:rgba(16,16,16,1)"><svg class="mb-svg-icon-path-icon mb-fill" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><g><path d="M15.111 15.118v-6.222c0-0.491 0.398-0.889 0.889-0.889h0.005c0.488 0.003 0.882 0.4 0.88 0.889l-0.032 6.222h6.259c0.491 0 0.889 0.398 0.889 0.889s-0.398 0.889-0.889 0.889h-6.268l-0.033 6.264c-0.002 0.469-0.383 0.847-0.852 0.847s-0.847-0.379-0.847-0.847v-6.264h-6.222c-0.491 0-0.889-0.398-0.889-0.889s0.398-0.889 0.889-0.889h6.222z"></path><path d="M16 28.444c6.873 0 12.444-5.572 12.444-12.444s-5.572-12.444-12.444-12.444c-6.873 0-12.444 5.572-12.444 12.444s5.572 12.444 12.444 12.444zM16 30.222c-7.855 0-14.222-6.367-14.222-14.222s6.367-14.222 14.222-14.222 14.222 6.367 14.222 14.222-6.367 14.222-14.222 14.222z"></path></g></svg></span></div></div></div></div><div data-mb-cid="__code-page-VcWDI7SK2EDRZT-0" data-mb-type="rResCanvas" id="mb-103tfpn" class="mb-tree-node mb-rResCanvas mb-route-canvas mb-s-1mkm6w5" style="position:absolute;left:0;top:0;width:393px;height:852px;z-index:6;margin:0" data-mb-route="#doubao-home" hidden><div class="mb-canvas-viewport" style="background:rgba(255,255,255,1)"><div class="mb-container-content mb-isClipContent" style="background:rgba(255,255,255,1)"><div data-mb-cid="__code-widget-VcWDI7SK2EDRZT-0" data-mb-type="wCode" id="mb-1r1jmw2" class="mb-tree-node mb-wCode" style="position:absolute;left:0px;top:0px;width:393px;height:852px;z-index:6"><iframe class="mb-code-iframe" title="doubao-home" data-mb-code-navigation="{&quot;group&quot;:&quot;VcWDI7SK2EDRZT&quot;,&quot;dist&quot;:false,&quot;current&quot;:&quot;home.html&quot;,&quot;pages&quot;:[{&quot;name&quot;:&quot;home.html&quot;,&quot;html&quot;:&quot;&lt;html class=\&quot;h-full w-full overflow-hidden\&quot; lang=\&quot;zh-CN\&quot;&gt;&lt;head&gt;&lt;script data-mb-code-navigation&gt;(function () {\n    var config = {\&quot;dist\&quot;:false,\&quot;names\&quot;:[\&quot;home.html\&quot;],\&quot;initialRoute\&quot;:\&quot;/\&quot;};\n    if (config.dist) history.replaceState(history.state, '', location.href.split('#')[0] + '#' + config.initialRoute.replace(/^#/, ''));\n    var last = '';\n    function notify(href) {\n      if (!href || href === last) return;\n      last = href;\n      parent.postMessage({ type: 'wCode:iframe-navigate', href: href }, '*');\n    }\n    function route() { notify(location.hash.slice(1) || '/'); }\n    function matches(href) {\n      var name = href.split('#')[0].split('?')[0].split('/').pop();\n      return name &amp;&amp; config.names.indexOf(name) !== -1;\n    }\n    document.addEventListener('click', function (event) {\n      var element = event.target;\n      while (element &amp;&amp; element.tagName !== 'A') element = element.parentElement;\n      if (!element) return;\n      var href = element.getAttribute('href') || '';\n      if (config.dist &amp;&amp; href.charAt(0) === '#') {\n        event.preventDefault();\n        location.hash = href;\n        return;\n      }\n      if (!config.dist &amp;&amp; href.charAt(0) === '#') {\n        event.preventDefault();\n        var id = href.slice(1);\n        try { id = decodeURIComponent(id); } catch (_) {}\n        var target = document.getElementById(id) || document.getElementsByName(id)[0];\n        if (target) target.scrollIntoView();\n        return;\n      }\n      if (!config.dist &amp;&amp; matches(href)) { event.preventDefault(); notify(href); }\n    }, true);\n    if (!config.dist &amp;&amp; window.navigation) window.navigation.addEventListener('navigate', function (event) {\n      if (!event.destination.sameDocument &amp;&amp; matches(event.destination.url)) {\n        event.preventDefault(); notify(event.destination.url);\n      }\n    });\n    ['pushState', 'replaceState'].forEach(function (name) {\n      var original = history[name];\n      history[name] = function () {\n        var href = arguments[2];\n        if (!config.dist &amp;&amp; href &amp;&amp; matches(String(href))) { notify(String(href)); return; }\n        var result = original.apply(this, arguments);\n        if (config.dist) setTimeout(route, 0);\n        return result;\n      };\n    });\n    if (config.dist) {\n      window.addEventListener('hashchange', route);\n      window.addEventListener('popstate', route);\n    }\n  })();&lt;/script&gt;\n&lt;style id=\&quot;mb-code-iframe-style\&quot;&gt;\n  html, body { margin: 0; width: 100%; min-height: 100%; }\n  html { --uiWidth: 100% !important; --uiHeight: 100% !important; }\n  *, *::before, *::after { box-sizing: border-box; }\n&lt;/style&gt;\n  &lt;script id=\&quot;DESIGN_STYLE_SCRIPT_ID\&quot;&gt;\n    (function() {\n      const NativeURL = window.URL;\n      const getSafeBase = () =&gt; {\n        try {\n          const origin = new NativeURL(document.baseURI).origin;\n          if (origin &amp;&amp; origin !== 'null') return origin + '/';\n        } catch (err) {\n          // 文档还没有可解析的 baseURI 时，继续使用最后的静态兜底地址。\n        }\n        return 'http://localhost/';\n      };\n      // srcdoc 继承了父页面地址作为 baseURI，但 History 只允许改自身的 hash。\n      if (window.location.href === 'about:srcdoc' || window.location.href === 'about:blank' ||\n          window.location.href.startsWith('about:srcdoc#') || window.location.href.startsWith('about:blank#')) {\n        ['pushState', 'replaceState'].forEach(method =&gt; {\n          const nativeMethod = window.history[method];\n          window.history[method] = function(...args) {\n            if (args.length &gt; 2 &amp;&amp; args[2] != null) {\n              try {\n                const target = new NativeURL(args[2], document.baseURI);\n                const base = new NativeURL(document.baseURI);\n                const current = new NativeURL(window.location.href);\n                const hash = target.hash;\n                target.hash = '';\n                base.hash = '';\n                current.hash = '';\n                // 只兼容路由器拼出的当前页 hash 地址，其他路径仍交给浏览器校验。\n                if (target.href === base.href || target.href === current.href) {\n                  args[2] = current.href + hash;\n                }\n              } catch (err) {\n                // 无效地址交回原生 History，保留浏览器原有的报错行为。\n              }\n            }\n            return nativeMethod.apply(this, args);\n          };\n        });\n      }\n      class SafeURL extends NativeURL {\n        constructor(url, base) {\n          let safeUrl = url;\n          let safeBase = base;\n          if (typeof safeUrl === 'string' &amp;&amp;\n              (safeUrl.startsWith('about:srcdoc') || safeUrl.startsWith('about:blank'))) {\n            safeUrl = getSafeBase();\n          }\n          if (typeof safeBase === 'string' &amp;&amp;\n              (safeBase.startsWith('about:srcdoc') || safeBase.startsWith('about:blank'))) {\n            safeBase = getSafeBase();\n          }\n          if (!safeBase &amp;&amp; typeof safeUrl === 'string' &amp;&amp; (safeUrl.startsWith('/') || safeUrl.startsWith('.'))) {\n            safeBase = getSafeBase();\n          }\n          try {\n            super(safeUrl, safeBase);\n          } catch (err) {\n            super(getSafeBase());\n          }\n        }\n      }\n      Object.getOwnPropertyNames(NativeURL).forEach(prop =&gt; {\n        if (prop !== 'prototype' &amp;&amp; prop !== 'name' &amp;&amp; prop !== 'length') {\n          const descriptor = Object.getOwnPropertyDescriptor(NativeURL, prop);\n          if (descriptor) {\n            Object.defineProperty(SafeURL, prop, descriptor);\n          }\n        }\n      });\n      window.URL = SafeURL;\n    })();\n  &lt;/script&gt;\n  \n\n&lt;meta charset=\&quot;utf-8\&quot;&gt;\n&lt;meta content=\&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\&quot; name=\&quot;viewport\&quot;&gt;\n&lt;meta content=\&quot;#ffffff\&quot; name=\&quot;theme-color\&quot;&gt;\n&lt;title&gt;豆包 · 对话首页&lt;/title&gt;\n&lt;script src=\&quot;https://modao.cc/agent-py/static/source/js/tailwindcss.js\&quot;&gt;&lt;/script&gt;\n\n    \n  &lt;/head&gt;\n&lt;body class=\&quot;m-0 flex h-full w-full items-center justify-center overflow-hidden bg-[#F4F4F4] font-sans antialiased is-mb-ai-setting\&quot;&gt;\n&lt;svg aria-hidden=\&quot;true\&quot; class=\&quot;pointer-events-none absolute h-0 w-0 overflow-hidden\&quot;&gt;\n&lt;defs&gt;\n&lt;symbol id=\&quot;ic-music\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M9 18V5.2L19 3v12.8\&quot;&gt;&lt;/path&gt;\n&lt;circle cx=\&quot;6.4\&quot; cy=\&quot;18\&quot; r=\&quot;2.6\&quot;&gt;&lt;/circle&gt;\n&lt;circle cx=\&quot;16.4\&quot; cy=\&quot;15.8\&quot; r=\&quot;2.6\&quot;&gt;&lt;/circle&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-sparkle\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M12 3.2l1.9 6.1 6.1 1.9-6.1 1.9L12 19.2l-1.9-6.1L4 11.2l6.1-1.9L12 3.2Z\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-link\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M10.4 13.6a3.8 3.8 0 0 1 0-5.4l2.6-2.6a3.8 3.8 0 0 1 5.4 5.4l-1.4 1.4\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M13.6 10.4a3.8 3.8 0 0 1 0 5.4l-2.6 2.6a3.8 3.8 0 0 1-5.4-5.4l1.4-1.4\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-speaker-off\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M11 5 6.5 9H3v6h3.5L11 19V5Z\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M15.5 9.5 21 15\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M21 9.5 15.5 15\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-phone\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M21.5 16.9v2.7a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.6 4.6 1.9 1.9 0 0 1 4.5 2.5h2.7a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L8.2 10a15.2 15.2 0 0 0 5.8 5.8l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.4 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 2Z\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-mic-off\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M2.5 2.5 21.5 21.5\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.6\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M17.4 17.1A7 7 0 0 1 5 12V9.8\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M2.6 12v0a7 7 0 0 0 .5 2.6\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M12 19v3.2\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M8.4 22.2h7.2\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-camera\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;circle cx=\&quot;12\&quot; cy=\&quot;12\&quot; r=\&quot;8.7\&quot;&gt;&lt;/circle&gt;\n&lt;circle cx=\&quot;12\&quot; cy=\&quot;12\&quot; r=\&quot;4.1\&quot;&gt;&lt;/circle&gt;\n&lt;path d=\&quot;M12 3.3v1.8\&quot;&gt;&lt;/path&gt;\n&lt;circle cx=\&quot;18.4\&quot; cy=\&quot;5.9\&quot; r=\&quot;0.9\&quot;&gt;&lt;/circle&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-voice\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;circle cx=\&quot;12\&quot; cy=\&quot;12\&quot; r=\&quot;10.2\&quot;&gt;&lt;/circle&gt;\n&lt;path d=\&quot;M9.1 13.6V10.4\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M12 15.4V8.6\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M14.9 13.6V10.4\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-plus\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M12 5.2v13.6\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M5.2 12h13.6\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-chat\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M20.7 11.6c0 4.5-3.9 8.1-8.7 8.1-1 0-2-.2-2.9-.5L4 21l1.5-3.9a7.8 7.8 0 0 1-2.2-5.5C3.3 7.1 7.2 3.5 12 3.5s8.7 3.6 8.7 8.1Z\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-folder\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;path d=\&quot;M3 7.6A2.6 2.6 0 0 1 5.6 5h3.2l2 2.3h7.6A2.6 2.6 0 0 1 21 9.9v7.5a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4V7.6Z\&quot;&gt;&lt;/path&gt;\n&lt;path d=\&quot;M3 10.4h18\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;symbol id=\&quot;ic-chevron\&quot; viewBox=\&quot;0 0 8 14\&quot;&gt;\n&lt;path d=\&quot;M1.6 1.8 6.3 7l-4.7 5.2\&quot;&gt;&lt;/path&gt;\n&lt;/symbol&gt;\n&lt;/defs&gt;\n&lt;/svg&gt;\n&lt;div class=\&quot;relative flex h-full max-h-[852px] w-full max-w-[393px] flex-none flex-col overflow-hidden bg-white text-black\&quot;&gt;\n&lt;div class=\&quot;relative flex h-[46px] flex-none items-center justify-between px-6\&quot;&gt;\n&lt;div class=\&quot;flex items-center gap-[7px]\&quot;&gt;\n&lt;span class=\&quot;text-[15px] font-semibold leading-none tracking-[-0.2px]\&quot;&gt;11:32&lt;/span&gt;\n&lt;svg class=\&quot;h-[13px] w-[13px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.8\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-music\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span class=\&quot;flex h-[14px] w-[14px] items-center justify-center rounded-[4px] bg-[#8B4BF6]\&quot;&gt;\n&lt;svg class=\&quot;h-[9px] w-[9px] text-white\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;2.2\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-sparkle\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/span&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;absolute left-1/2 top-[3px] flex h-[40px] w-[40px] -translate-x-1/2 items-center justify-center rounded-full bg-[#3B7BFA] shadow-[0_4px_12px_rgba(59,123,250,0.28)]\&quot;&gt;\n&lt;svg class=\&quot;h-[22px] w-[22px] text-white\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;2\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-link\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;flex items-center gap-[4px]\&quot;&gt;\n&lt;svg class=\&quot;h-[15px] w-[15px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.9\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-speaker-off\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;div class=\&quot;flex items-center gap-[3px]\&quot;&gt;\n&lt;span class=\&quot;text-[9px] font-semibold leading-none tracking-[0.1px]\&quot;&gt;5G&lt;/span&gt;\n&lt;span class=\&quot;flex h-[9px] items-end gap-[2px]\&quot;&gt;\n&lt;span class=\&quot;h-[3px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[5px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[7px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[9px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;/span&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;flex items-center gap-[3px]\&quot;&gt;\n&lt;span class=\&quot;text-[9px] font-semibold leading-none tracking-[0.1px]\&quot;&gt;5G&lt;/span&gt;\n&lt;span class=\&quot;flex h-[9px] items-end gap-[2px]\&quot;&gt;\n&lt;span class=\&quot;h-[3px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[5px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[7px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[9px] w-[2.5px] rounded-[0.5px] bg-black\&quot;&gt;&lt;/span&gt;\n&lt;/span&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;ml-[2px] flex items-center gap-[1.5px]\&quot;&gt;\n&lt;span class=\&quot;flex h-[13px] w-[25px] items-center justify-center rounded-[3.5px] bg-[#E3E3E3] text-[8.5px] font-semibold leading-none text-black\&quot;&gt;70&lt;/span&gt;\n&lt;span class=\&quot;h-[5px] w-[2px] rounded-r-[1px] bg-[#C9C9C9]\&quot;&gt;&lt;/span&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;relative flex h-12 flex-none items-center justify-between px-[21px]\&quot;&gt;\n&lt;div class=\&quot;flex h-[20px] w-[22px] flex-col justify-between py-[3px]\&quot;&gt;\n&lt;span class=\&quot;h-[2px] w-[22px] rounded-full bg-black\&quot;&gt;&lt;/span&gt;\n&lt;span class=\&quot;h-[2px] w-[22px] rounded-full bg-black\&quot;&gt;&lt;/span&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[19px] font-medium leading-none tracking-[1.6px]\&quot;&gt;豆包&lt;/div&gt;\n&lt;div class=\&quot;flex items-center gap-[18px]\&quot;&gt;\n&lt;svg class=\&quot;h-[24px] w-[24px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.8\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-phone\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;svg class=\&quot;h-[24px] w-[24px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.8\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-mic-off\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;main class=\&quot;flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto [scrollbar-width:none] [&amp;amp;::-webkit-scrollbar]:hidden\&quot;&gt;\n&lt;h1 class=\&quot;mt-[188px] px-4 text-center text-[25px] font-bold leading-[40px] tracking-[-0.7px] text-black\&quot;&gt;有什么我能帮你的吗?&lt;/h1&gt;\n&lt;div class=\&quot;mx-auto mt-[22px] flex h-12 w-[240px] flex-none items-center rounded-full bg-[#F2F2F2] p-1\&quot;&gt;\n&lt;div class=\&quot;flex h-full w-1/2 items-center justify-center rounded-full border border-black/[0.04] bg-white text-[17px] font-medium leading-none text-black shadow-[0_2px_7px_rgba(0,0,0,0.10)]\&quot;&gt;对话&lt;/div&gt;\n&lt;div class=\&quot;flex h-full w-1/2 items-center justify-center text-[17px] font-normal leading-none text-[#8D8D8D]\&quot;&gt;工作&lt;/div&gt;\n&lt;/div&gt;\n&lt;p class=\&quot;mt-[92px] px-3 text-[14px] leading-[18px] text-[#9A9A9A]\&quot;&gt;为你推荐&lt;/p&gt;\n&lt;div class=\&quot;mt-4 flex flex-col items-start gap-2 px-3\&quot;&gt;\n&lt;div class=\&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]\&quot; contenteditable=\&quot;true\&quot;&gt;资讯：鸿蒙系统中国市场份额已超过苹果 iOS&lt;/div&gt;\n&lt;div class=\&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]\&quot;&gt;一吨100元和100吨1元哪个更值钱?&lt;/div&gt;\n&lt;div class=\&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]\&quot;&gt;如何减少面部脂肪&lt;/div&gt;\n&lt;div class=\&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]\&quot;&gt;为什么“颜值”在现代社会变得如此重要?&lt;/div&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;mt-[14px] flex flex-none gap-2 overflow-hidden pl-3\&quot;&gt;\n&lt;div class=\&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]\&quot;&gt;\n&lt;svg class=\&quot;h-[17px] w-[17px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.7\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-chat\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span&gt;对话&lt;/span&gt;\n&lt;svg class=\&quot;ml-[1px] h-[10px] w-[6px] text-[#555]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.6\&quot; viewBox=\&quot;0 0 8 14\&quot;&gt;\n&lt;use href=\&quot;#ic-chevron\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]\&quot;&gt;\n&lt;svg class=\&quot;h-[17px] w-[17px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.7\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-folder\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span&gt;选择项目&lt;/span&gt;\n&lt;svg class=\&quot;ml-[1px] h-[10px] w-[6px] text-[#555]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.6\&quot; viewBox=\&quot;0 0 8 14\&quot;&gt;\n&lt;use href=\&quot;#ic-chevron\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]\&quot;&gt;\n&lt;svg class=\&quot;h-[17px] w-[17px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.7\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-phone\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span&gt;打电话&lt;/span&gt;\n&lt;/div&gt;\n&lt;div class=\&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]\&quot;&gt;\n&lt;svg class=\&quot;h-[17px] w-[17px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.7\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-sparkle\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span&gt;AI 创作&lt;/span&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;/main&gt;\n&lt;div class=\&quot;flex-none px-[28px] pb-3 pt-4\&quot;&gt;\n&lt;div class=\&quot;flex h-[54px] w-full items-center rounded-full border border-[#EFEFEF] bg-white pl-[14px] pr-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.07)]\&quot;&gt;\n&lt;svg class=\&quot;h-[25px] w-[25px] shrink-0\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.9\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-camera\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span class=\&quot;ml-3 min-w-0 flex-1 truncate text-[16px] leading-none text-[#ADADAD]\&quot;&gt;发消息或按住说话...&lt;/span&gt;\n&lt;svg class=\&quot;ml-3 h-[25px] w-[25px] shrink-0\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;1.7\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-voice\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;span class=\&quot;ml-3 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-black\&quot;&gt;\n&lt;svg class=\&quot;h-[14px] w-[14px]\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; stroke-width=\&quot;2\&quot; viewBox=\&quot;0 0 24 24\&quot;&gt;\n&lt;use href=\&quot;#ic-plus\&quot;&gt;&lt;/use&gt;\n&lt;/svg&gt;\n&lt;/span&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n&lt;/div&gt;\n\n\n&lt;/body&gt;&lt;/html&gt;&quot;}]}" srcdoc="&lt;html class=&quot;h-full w-full overflow-hidden&quot; lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;script data-mb-code-navigation&gt;(function () {
+    var config = {&quot;dist&quot;:false,&quot;names&quot;:[&quot;home.html&quot;],&quot;initialRoute&quot;:&quot;home&quot;};
+    if (config.dist) history.replaceState(history.state, '', location.href.split('#')[0] + '#' + config.initialRoute.replace(/^#/, ''));
+    var last = '';
+    function notify(href) {
+      if (!href || href === last) return;
+      last = href;
+      parent.postMessage({ type: 'wCode:iframe-navigate', href: href }, '*');
+    }
+    function route() { notify(location.hash.slice(1) || '/'); }
+    function matches(href) {
+      var name = href.split('#')[0].split('?')[0].split('/').pop();
+      return name &amp;&amp; config.names.indexOf(name) !== -1;
+    }
+    document.addEventListener('click', function (event) {
+      var element = event.target;
+      while (element &amp;&amp; element.tagName !== 'A') element = element.parentElement;
+      if (!element) return;
+      var href = element.getAttribute('href') || '';
+      if (config.dist &amp;&amp; href.charAt(0) === '#') {
+        event.preventDefault();
+        location.hash = href;
+        return;
+      }
+      if (!config.dist &amp;&amp; href.charAt(0) === '#') {
+        event.preventDefault();
+        var id = href.slice(1);
+        try { id = decodeURIComponent(id); } catch (_) {}
+        var target = document.getElementById(id) || document.getElementsByName(id)[0];
+        if (target) target.scrollIntoView();
+        return;
+      }
+      if (!config.dist &amp;&amp; matches(href)) { event.preventDefault(); notify(href); }
+    }, true);
+    if (!config.dist &amp;&amp; window.navigation) window.navigation.addEventListener('navigate', function (event) {
+      if (!event.destination.sameDocument &amp;&amp; matches(event.destination.url)) {
+        event.preventDefault(); notify(event.destination.url);
+      }
+    });
+    ['pushState', 'replaceState'].forEach(function (name) {
+      var original = history[name];
+      history[name] = function () {
+        var href = arguments[2];
+        if (!config.dist &amp;&amp; href &amp;&amp; matches(String(href))) { notify(String(href)); return; }
+        var result = original.apply(this, arguments);
+        if (config.dist) setTimeout(route, 0);
+        return result;
+      };
+    });
+    if (config.dist) {
+      window.addEventListener('hashchange', route);
+      window.addEventListener('popstate', route);
+    }
+  })();&lt;/script&gt;
+&lt;style id=&quot;mb-code-iframe-style&quot;&gt;
+  html, body { margin: 0; width: 100%; min-height: 100%; }
+  html { --uiWidth: 100% !important; --uiHeight: 100% !important; }
+  *, *::before, *::after { box-sizing: border-box; }
+&lt;/style&gt;
+  &lt;script id=&quot;DESIGN_STYLE_SCRIPT_ID&quot;&gt;
+    (function() {
+      const NativeURL = window.URL;
+      const getSafeBase = () =&gt; {
+        try {
+          const origin = new NativeURL(document.baseURI).origin;
+          if (origin &amp;&amp; origin !== 'null') return origin + '/';
+        } catch (err) {
+          // 文档还没有可解析的 baseURI 时，继续使用最后的静态兜底地址。
+        }
+        return 'http://localhost/';
+      };
+      // srcdoc 继承了父页面地址作为 baseURI，但 History 只允许改自身的 hash。
+      if (window.location.href === 'about:srcdoc' || window.location.href === 'about:blank' ||
+          window.location.href.startsWith('about:srcdoc#') || window.location.href.startsWith('about:blank#')) {
+        ['pushState', 'replaceState'].forEach(method =&gt; {
+          const nativeMethod = window.history[method];
+          window.history[method] = function(...args) {
+            if (args.length &gt; 2 &amp;&amp; args[2] != null) {
+              try {
+                const target = new NativeURL(args[2], document.baseURI);
+                const base = new NativeURL(document.baseURI);
+                const current = new NativeURL(window.location.href);
+                const hash = target.hash;
+                target.hash = '';
+                base.hash = '';
+                current.hash = '';
+                // 只兼容路由器拼出的当前页 hash 地址，其他路径仍交给浏览器校验。
+                if (target.href === base.href || target.href === current.href) {
+                  args[2] = current.href + hash;
+                }
+              } catch (err) {
+                // 无效地址交回原生 History，保留浏览器原有的报错行为。
+              }
+            }
+            return nativeMethod.apply(this, args);
+          };
+        });
+      }
+      class SafeURL extends NativeURL {
+        constructor(url, base) {
+          let safeUrl = url;
+          let safeBase = base;
+          if (typeof safeUrl === 'string' &amp;&amp;
+              (safeUrl.startsWith('about:srcdoc') || safeUrl.startsWith('about:blank'))) {
+            safeUrl = getSafeBase();
+          }
+          if (typeof safeBase === 'string' &amp;&amp;
+              (safeBase.startsWith('about:srcdoc') || safeBase.startsWith('about:blank'))) {
+            safeBase = getSafeBase();
+          }
+          if (!safeBase &amp;&amp; typeof safeUrl === 'string' &amp;&amp; (safeUrl.startsWith('/') || safeUrl.startsWith('.'))) {
+            safeBase = getSafeBase();
+          }
+          try {
+            super(safeUrl, safeBase);
+          } catch (err) {
+            super(getSafeBase());
+          }
+        }
+      }
+      Object.getOwnPropertyNames(NativeURL).forEach(prop =&gt; {
+        if (prop !== 'prototype' &amp;&amp; prop !== 'name' &amp;&amp; prop !== 'length') {
+          const descriptor = Object.getOwnPropertyDescriptor(NativeURL, prop);
+          if (descriptor) {
+            Object.defineProperty(SafeURL, prop, descriptor);
+          }
+        }
+      });
+      window.URL = SafeURL;
+    })();
+  &lt;/script&gt;
+  
+
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; name=&quot;viewport&quot;&gt;
+&lt;meta content=&quot;#ffffff&quot; name=&quot;theme-color&quot;&gt;
+&lt;title&gt;豆包 · 对话首页&lt;/title&gt;
+&lt;script src=&quot;https://modao.cc/agent-py/static/source/js/tailwindcss.js&quot;&gt;&lt;/script&gt;
+
+    
+  &lt;/head&gt;
+&lt;body class=&quot;m-0 flex h-full w-full items-center justify-center overflow-hidden bg-[#F4F4F4] font-sans antialiased is-mb-ai-setting&quot;&gt;
+&lt;svg aria-hidden=&quot;true&quot; class=&quot;pointer-events-none absolute h-0 w-0 overflow-hidden&quot;&gt;
+&lt;defs&gt;
+&lt;symbol id=&quot;ic-music&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M9 18V5.2L19 3v12.8&quot;&gt;&lt;/path&gt;
+&lt;circle cx=&quot;6.4&quot; cy=&quot;18&quot; r=&quot;2.6&quot;&gt;&lt;/circle&gt;
+&lt;circle cx=&quot;16.4&quot; cy=&quot;15.8&quot; r=&quot;2.6&quot;&gt;&lt;/circle&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-sparkle&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M12 3.2l1.9 6.1 6.1 1.9-6.1 1.9L12 19.2l-1.9-6.1L4 11.2l6.1-1.9L12 3.2Z&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-link&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M10.4 13.6a3.8 3.8 0 0 1 0-5.4l2.6-2.6a3.8 3.8 0 0 1 5.4 5.4l-1.4 1.4&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M13.6 10.4a3.8 3.8 0 0 1 0 5.4l-2.6 2.6a3.8 3.8 0 0 1-5.4-5.4l1.4-1.4&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-speaker-off&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M11 5 6.5 9H3v6h3.5L11 19V5Z&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M15.5 9.5 21 15&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M21 9.5 15.5 15&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-phone&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M21.5 16.9v2.7a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.6 4.6 1.9 1.9 0 0 1 4.5 2.5h2.7a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L8.2 10a15.2 15.2 0 0 0 5.8 5.8l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.4 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 2Z&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-mic-off&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M2.5 2.5 21.5 21.5&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.6&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M17.4 17.1A7 7 0 0 1 5 12V9.8&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M2.6 12v0a7 7 0 0 0 .5 2.6&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M12 19v3.2&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M8.4 22.2h7.2&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-camera&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.7&quot;&gt;&lt;/circle&gt;
+&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4.1&quot;&gt;&lt;/circle&gt;
+&lt;path d=&quot;M12 3.3v1.8&quot;&gt;&lt;/path&gt;
+&lt;circle cx=&quot;18.4&quot; cy=&quot;5.9&quot; r=&quot;0.9&quot;&gt;&lt;/circle&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-voice&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10.2&quot;&gt;&lt;/circle&gt;
+&lt;path d=&quot;M9.1 13.6V10.4&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M12 15.4V8.6&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M14.9 13.6V10.4&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-plus&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M12 5.2v13.6&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M5.2 12h13.6&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-chat&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M20.7 11.6c0 4.5-3.9 8.1-8.7 8.1-1 0-2-.2-2.9-.5L4 21l1.5-3.9a7.8 7.8 0 0 1-2.2-5.5C3.3 7.1 7.2 3.5 12 3.5s8.7 3.6 8.7 8.1Z&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-folder&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;path d=&quot;M3 7.6A2.6 2.6 0 0 1 5.6 5h3.2l2 2.3h7.6A2.6 2.6 0 0 1 21 9.9v7.5a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4V7.6Z&quot;&gt;&lt;/path&gt;
+&lt;path d=&quot;M3 10.4h18&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;symbol id=&quot;ic-chevron&quot; viewBox=&quot;0 0 8 14&quot;&gt;
+&lt;path d=&quot;M1.6 1.8 6.3 7l-4.7 5.2&quot;&gt;&lt;/path&gt;
+&lt;/symbol&gt;
+&lt;/defs&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;relative flex h-full max-h-[852px] w-full max-w-[393px] flex-none flex-col overflow-hidden bg-white text-black&quot;&gt;
+&lt;div class=&quot;relative flex h-[46px] flex-none items-center justify-between px-6&quot;&gt;
+&lt;div class=&quot;flex items-center gap-[7px]&quot;&gt;
+&lt;span class=&quot;text-[15px] font-semibold leading-none tracking-[-0.2px]&quot;&gt;11:32&lt;/span&gt;
+&lt;svg class=&quot;h-[13px] w-[13px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.8&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-music&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span class=&quot;flex h-[14px] w-[14px] items-center justify-center rounded-[4px] bg-[#8B4BF6]&quot;&gt;
+&lt;svg class=&quot;h-[9px] w-[9px] text-white&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2.2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-sparkle&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;absolute left-1/2 top-[3px] flex h-[40px] w-[40px] -translate-x-1/2 items-center justify-center rounded-full bg-[#3B7BFA] shadow-[0_4px_12px_rgba(59,123,250,0.28)]&quot;&gt;
+&lt;svg class=&quot;h-[22px] w-[22px] text-white&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-link&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex items-center gap-[4px]&quot;&gt;
+&lt;svg class=&quot;h-[15px] w-[15px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.9&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-speaker-off&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;div class=&quot;flex items-center gap-[3px]&quot;&gt;
+&lt;span class=&quot;text-[9px] font-semibold leading-none tracking-[0.1px]&quot;&gt;5G&lt;/span&gt;
+&lt;span class=&quot;flex h-[9px] items-end gap-[2px]&quot;&gt;
+&lt;span class=&quot;h-[3px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[5px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[7px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[9px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex items-center gap-[3px]&quot;&gt;
+&lt;span class=&quot;text-[9px] font-semibold leading-none tracking-[0.1px]&quot;&gt;5G&lt;/span&gt;
+&lt;span class=&quot;flex h-[9px] items-end gap-[2px]&quot;&gt;
+&lt;span class=&quot;h-[3px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[5px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[7px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[9px] w-[2.5px] rounded-[0.5px] bg-black&quot;&gt;&lt;/span&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ml-[2px] flex items-center gap-[1.5px]&quot;&gt;
+&lt;span class=&quot;flex h-[13px] w-[25px] items-center justify-center rounded-[3.5px] bg-[#E3E3E3] text-[8.5px] font-semibold leading-none text-black&quot;&gt;70&lt;/span&gt;
+&lt;span class=&quot;h-[5px] w-[2px] rounded-r-[1px] bg-[#C9C9C9]&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;relative flex h-12 flex-none items-center justify-between px-[21px]&quot;&gt;
+&lt;div class=&quot;flex h-[20px] w-[22px] flex-col justify-between py-[3px]&quot;&gt;
+&lt;span class=&quot;h-[2px] w-[22px] rounded-full bg-black&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;h-[2px] w-[22px] rounded-full bg-black&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[19px] font-medium leading-none tracking-[1.6px]&quot;&gt;豆包&lt;/div&gt;
+&lt;div class=&quot;flex items-center gap-[18px]&quot;&gt;
+&lt;svg class=&quot;h-[24px] w-[24px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.8&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-phone&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;svg class=&quot;h-[24px] w-[24px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.8&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-mic-off&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;main class=&quot;flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto [scrollbar-width:none] [&amp;amp;::-webkit-scrollbar]:hidden&quot;&gt;
+&lt;h1 class=&quot;mt-[188px] px-4 text-center text-[25px] font-bold leading-[40px] tracking-[-0.7px] text-black&quot;&gt;有什么我能帮你的吗?&lt;/h1&gt;
+&lt;div class=&quot;mx-auto mt-[22px] flex h-12 w-[240px] flex-none items-center rounded-full bg-[#F2F2F2] p-1&quot;&gt;
+&lt;div class=&quot;flex h-full w-1/2 items-center justify-center rounded-full border border-black/[0.04] bg-white text-[17px] font-medium leading-none text-black shadow-[0_2px_7px_rgba(0,0,0,0.10)]&quot;&gt;对话&lt;/div&gt;
+&lt;div class=&quot;flex h-full w-1/2 items-center justify-center text-[17px] font-normal leading-none text-[#8D8D8D]&quot;&gt;工作&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;mt-[92px] px-3 text-[14px] leading-[18px] text-[#9A9A9A]&quot;&gt;为你推荐&lt;/p&gt;
+&lt;div class=&quot;mt-4 flex flex-col items-start gap-2 px-3&quot;&gt;
+&lt;div class=&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]&quot; contenteditable=&quot;true&quot;&gt;资讯：鸿蒙系统中国市场份额已超过苹果 iOS&lt;/div&gt;
+&lt;div class=&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]&quot;&gt;一吨100元和100吨1元哪个更值钱?&lt;/div&gt;
+&lt;div class=&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]&quot;&gt;如何减少面部脂肪&lt;/div&gt;
+&lt;div class=&quot;flex h-[43px] max-w-full items-center whitespace-nowrap rounded-[14px] border border-[#E8E8E8] bg-white px-[14px] text-[15px] leading-none text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.02)]&quot;&gt;为什么“颜值”在现代社会变得如此重要?&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;mt-[14px] flex flex-none gap-2 overflow-hidden pl-3&quot;&gt;
+&lt;div class=&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]&quot;&gt;
+&lt;svg class=&quot;h-[17px] w-[17px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-chat&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span&gt;对话&lt;/span&gt;
+&lt;svg class=&quot;ml-[1px] h-[10px] w-[6px] text-[#555]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.6&quot; viewBox=&quot;0 0 8 14&quot;&gt;
+&lt;use href=&quot;#ic-chevron&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]&quot;&gt;
+&lt;svg class=&quot;h-[17px] w-[17px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-folder&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span&gt;选择项目&lt;/span&gt;
+&lt;svg class=&quot;ml-[1px] h-[10px] w-[6px] text-[#555]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.6&quot; viewBox=&quot;0 0 8 14&quot;&gt;
+&lt;use href=&quot;#ic-chevron&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]&quot;&gt;
+&lt;svg class=&quot;h-[17px] w-[17px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-phone&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span&gt;打电话&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;flex h-[42px] shrink-0 items-center gap-[6px] rounded-[13px] border border-[#E7E7E7] bg-white px-3 text-[14px] leading-none text-[#111]&quot;&gt;
+&lt;svg class=&quot;h-[17px] w-[17px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-sparkle&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span&gt;AI 创作&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;div class=&quot;flex-none px-[28px] pb-3 pt-4&quot;&gt;
+&lt;div class=&quot;flex h-[54px] w-full items-center rounded-full border border-[#EFEFEF] bg-white pl-[14px] pr-[10px] shadow-[0_4px_20px_rgba(0,0,0,0.07)]&quot;&gt;
+&lt;svg class=&quot;h-[25px] w-[25px] shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.9&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-camera&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span class=&quot;ml-3 min-w-0 flex-1 truncate text-[16px] leading-none text-[#ADADAD]&quot;&gt;发消息或按住说话...&lt;/span&gt;
+&lt;svg class=&quot;ml-3 h-[25px] w-[25px] shrink-0&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.7&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-voice&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;span class=&quot;ml-3 flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-black&quot;&gt;
+&lt;svg class=&quot;h-[14px] w-[14px]&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+&lt;use href=&quot;#ic-plus&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;/body&gt;&lt;/html&gt;" referrerpolicy="no-referrer" loading="lazy"></iframe></div></div></div></div></main><div id="mb-runtime-overlay-root" class="mb-runtime-overlay-root" aria-live="polite"></div></div><script data-mb-code-navigation-runtime>(function () {
+  window.addEventListener('message', function (event) {
+    if (!event.data || event.data.type !== 'wCode:iframe-navigate' || typeof event.data.href !== 'string') return;
+    var frames = Array.from(document.querySelectorAll('iframe[data-mb-code-navigation]'));
+    var frame = frames.find(function (item) { return item.contentWindow === event.source; });
+    if (!frame || frame.closest('[hidden]')) return;
+    var config = JSON.parse(frame.getAttribute('data-mb-code-navigation'));
+    var href = event.data.href;
+    var key = config.dist ? href.replace(/^#/, '').split('?')[0].split('#')[0] : href.split('#')[0].split('?')[0].split('/').pop();
+    var target = config.pages.find(function (item) { return item.name === key; });
+    if (!target) return;
+    var sibling = frames.find(function (item) {
+      var other = JSON.parse(item.getAttribute('data-mb-code-navigation'));
+      return other.group === config.group && other.current === key;
+    });
+    if (sibling && sibling !== frame) {
+      var canvas = sibling.closest('[data-mb-route]');
+      var button = canvas && Array.from(document.querySelectorAll('.mb-page-directory-link')).find(function (item) { return item.dataset.mbRoute === canvas.dataset.mbRoute; });
+      if (button) { button.click(); return; }
+    }
+    if (config.dist) return;
+    if (config.current === key) return;
+    config.current = key;
+    frame.setAttribute('data-mb-code-navigation', JSON.stringify(config));
+    frame.srcdoc = target.html;
+  });
+})()</script><script data-mb-page-directory-runtime>(function () {
+  var overview = !!document.querySelector('.mb-document[data-mb-overview="true"]')
+  var routes = Array.from(document.querySelectorAll('.mb-route-canvas')).map(function (canvas) {
+    var route = canvas.dataset.mbRoute || ''
+    var name = route.replace(/^#/, '')
+    try { name = decodeURIComponent(name) } catch (_error) {}
+    var page = canvas.closest('.mb-page')
+    return { route: route, name: name || route, pageId: page && page.id }
+  })
+  var directory = document.createElement('nav')
+  directory.className = 'mb-page-directory'
+  directory.setAttribute('aria-label', '页面目录')
+  var details = document.createElement('details')
+  details.className = 'mb-page-directory-details'
+  details.open = true
+  var summary = document.createElement('summary')
+  summary.className = 'mb-page-directory-title'
+  summary.title = '折叠或展开页面目录'
+  summary.innerHTML = '<span class="mb-page-directory-label">页面</span>' +
+    '<span class="mb-page-directory-count"><span class="mb-page-directory-current">1</span>' +
+    '<span class="mb-page-directory-separator">/</span><span class="mb-page-directory-total">' +
+    routes.length + '</span></span>'
+  var list = document.createElement('div')
+  list.className = 'mb-page-directory-list'
+  routes.forEach(function (route, index) {
+    var link = document.createElement('button')
+    link.type = 'button'
+    link.className = 'mb-page-directory-link'
+    link.dataset.mbRoute = route.route
+    if (overview && route.pageId) link.dataset.mbOverviewPageId = route.pageId
+    var number = document.createElement('span')
+    number.className = 'mb-page-directory-index'
+    number.textContent = String(index + 1)
+    var name = document.createElement('span')
+    name.className = 'mb-page-directory-name'
+    name.textContent = route.name
+    link.append(number, name)
+    list.appendChild(link)
+  })
+  details.append(summary, list)
+  directory.appendChild(details)
+  ;(document.querySelector('.mb-document') || document.body).appendChild(directory)
+  document.querySelectorAll('.mb-page-directory').forEach(function (directory) {
+    var details = directory.querySelector('.mb-page-directory-details')
+    var handle = directory.querySelector('.mb-page-directory-title')
+    if (!details || !handle) return
+    var drag
+    var suppressClick = false
+    function syncCollapsed() {
+      directory.classList.toggle('mb-collapsed', !details.open)
+    }
+    function clampPosition() {
+      if (!directory.style.left) return
+      var rect = directory.getBoundingClientRect()
+      directory.style.left = Math.max(0, Math.min(
+        window.innerWidth - rect.width, rect.left
+      )) + 'px'
+      directory.style.top = Math.max(0, Math.min(
+        window.innerHeight - rect.height, rect.top
+      )) + 'px'
+    }
+    details.addEventListener('toggle', function () {
+      syncCollapsed()
+      requestAnimationFrame(clampPosition)
+    })
+    handle.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0) return
+      var rect = directory.getBoundingClientRect()
+      drag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false
+      }
+      try { handle.setPointerCapture(event.pointerId) } catch (_error) {}
+    })
+    handle.addEventListener('pointermove', function (event) {
+      if (!drag || drag.pointerId !== event.pointerId) return
+      var dx = event.clientX - drag.startX
+      var dy = event.clientY - drag.startY
+      if (!drag.moved && Math.max(Math.abs(dx), Math.abs(dy)) < 3) return
+      drag.moved = true
+      var left = Math.max(0, Math.min(
+        window.innerWidth - directory.offsetWidth, drag.left + dx
+      ))
+      var top = Math.max(0, Math.min(
+        window.innerHeight - directory.offsetHeight, drag.top + dy
+      ))
+      directory.style.left = left + 'px'
+      directory.style.top = top + 'px'
+      directory.style.right = 'auto'
+      event.preventDefault()
+    })
+    function finishDrag(event) {
+      if (!drag || drag.pointerId !== event.pointerId) return
+      suppressClick = drag.moved
+      drag = undefined
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId)
+      setTimeout(function () { suppressClick = false })
+    }
+    handle.addEventListener('pointerup', finishDrag)
+    handle.addEventListener('pointercancel', finishDrag)
+    handle.addEventListener('click', function (event) {
+      if (suppressClick) event.preventDefault()
+    })
+    window.addEventListener('resize', clampPosition)
+    syncCollapsed()
+  })
+})()
+//# sourceURL=flat2code-page-directory-runtime.js</script><script data-mb-runtime-router>(function () {
+  var canvases = Array.from(document.querySelectorAll(
+    '[data-mb-type="rResCanvas"][data-mb-route]'
+  ))
+  if (!canvases.length) return
+  function syncPages() {
+    document.querySelectorAll('main.mb-page').forEach(function (page) {
+      var routes = Array.from(page.querySelectorAll(
+        '[data-mb-type="rResCanvas"][data-mb-route]'
+      ))
+      if (routes.length) page.hidden = routes.every(function (canvas) { return canvas.hidden })
+    })
+  }
+  function show(route) {
+    var target = canvases.find(function (canvas) {
+      return canvas.dataset.mbRoute === route
+    }) || canvases[0]
+    canvases.forEach(function (canvas) { canvas.hidden = canvas !== target })
+    syncPages()
+    var links = Array.from(document.querySelectorAll('.mb-page-directory-link'))
+    var activeIndex = 0
+    links.forEach(function (link, index) {
+      var active = link.dataset.mbRoute === target.dataset.mbRoute
+      if (active) activeIndex = index
+      link.classList.toggle('mb-active', active)
+      if (active) link.setAttribute('aria-current', 'page')
+      else link.removeAttribute('aria-current')
+    })
+    var current = document.querySelector('.mb-page-directory-current')
+    if (current) current.textContent = String(activeIndex + 1)
+  }
+  function navigate(route) {
+    if (route && location.hash !== route) {
+      var url = new URL(document.URL)
+      url.hash = route.slice(1)
+      history.replaceState(history.state, '', url.toString())
+    }
+    show(route)
+  }
+  window.addEventListener('hashchange', function () { show(location.hash) })
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('.mb-page-directory-link')
+    if (!link) return
+    event.preventDefault()
+    navigate(link.dataset.mbRoute || link.getAttribute('href') || '')
+  })
+  show(location.hash)
+})()
+//# sourceURL=flat2code-router-runtime.js</script></body></html>
