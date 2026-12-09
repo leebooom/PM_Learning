@@ -1,0 +1,5 @@
+task: Text Generation
+target: log_downloads
+sample_count: 100
+train_r2: 0.16613203170668855
+test_r2: -0.18390920322620596

@@ -1,0 +1,31 @@
+task_slug,task_name,rank_no,model_name,downloads,likes,size_b,size_group,last_modified,frameworks,license,has_paper,paper_id,tags
+text-generation,Text Generation,1,Qwen/Qwen3-0.6B,16600000,454,0.6,100M-1B,2026-07-01,Transformers,apache-2.0,1,,text-generation;transformers;size_categories:100M<n<1B
+text-generation,Text Generation,2,meta-llama/Meta-Llama-3-8B-Instruct,15800000,7249,8,7B-34B,2024-09-29,Transformers,llama3,1,,text-generation;transformers;size_categories:7B<n<13B
+text-generation,Text Generation,3,openai/gpt-oss-120b,14700000,2642,120,70B+,2026-06-18,Transformers,unknown,1,,text-generation;transformers;size_categories:70B<n<180B
+text-generation,Text Generation,4,mistralai/Mistral-7B-Instruct-v0.2,9850000,1914,7,7B-34B,2025-03-31,Transformers,apache-2.0,1,,text-generation;transformers;size_categories:7B<n<13B
+text-generation,Text Generation,5,deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,9570000,4023,32,7B-34B,2025-01-23,Transformers,mit,1,,text-generation;transformers;size_categories:13B<n<34B
+text-generation,Text Generation,6,Qwen/Qwen2.5-7B-Instruct,8530000,2407,7,7B-34B,2025-05-01,Transformers,apache-2.0,1,,text-generation;transformers;size_categories:7B<n<13B
+text-generation,Text Generation,7,google/gemma-3-1b-it,8050000,2460,1,1B-7B,2026-03-20,Transformers,gemma,1,,text-generation;transformers;size_categories:1B<n<3B
+text-generation,Text Generation,8,openai-community/gpt2,7750000,2307,0.124,100M-1B,2024-02-19,Transformers,mit,1,,text-generation;transformers;size_categories:100M<n<1B
+text-generation,Text Generation,9,meta-llama/Llama-2-7b-hf,7500000,3314,7,7B-34B,2024-08-21,Transformers,llama2,1,,text-generation;transformers;size_categories:7B<n<13B
+text-generation,Text Generation,10,Qwen/Qwen2.5-32B-Instruct,7330000,1618,32,7B-34B,2025-05-01,Transformers,apache-2.0,1,,text-generation;transformers;size_categories:13B<n<34B
+image-classification,Image Classification,1,Falconsai/nsfw_image_detection,13900000,411,,unknown,2026-05-02,Transformers,unknown,0,,image-classification;transformers
+image-classification,Image Classification,2,microsoft/resnet-50,6510000,143,0.025,<100M,2026-02-02,PyTorch;Transformers,mit,1,,image-classification;pytorch;transformers;size_categories:10M<n<100M
+image-classification,Image Classification,3,google/vit-base-patch16-224,5050000,465,0.086,10M-100M,2024-02-19,Transformers;PyTorch,apache-2.0,1,2010.11929,image-classification;transformers;pytorch;size_categories:10M<n<100M;arxiv:2010.11929
+image-classification,Image Classification,4,timm/mobilenetv3_small_100.lamb_in1k,3790000,8,0.0025,<100M,2026-03-22,timm;PyTorch,apache-2.0,1,,image-classification;timm;pytorch
+image-classification,Image Classification,5,facebook/convnext-tiny-224,2410000,18,0.029,<100M,2022-03-04,Transformers;PyTorch,mit,1,,image-classification;transformers;pytorch
+image-classification,Image Classification,6,Wvolf/ViT_Deepfake_Detection,1530000,29,0.086,10M-100M,2024-04-08,Transformers,unknown,0,,image-classification;transformers
+image-classification,Image Classification,7,Organika/sdxl-detector,1490000,21,,unknown,2025-02-07,Transformers,unknown,0,,image-classification;transformers
+image-classification,Image Classification,8,nateraw/vit-age-classifier,1230000,109,0.086,10M-100M,2022-08-19,Transformers,apache-2.0,0,,image-classification;transformers
+image-classification,Image Classification,9,facebook/detr-resnet-50,1210000,158,0.041,<100M,2024-02-19,Transformers;PyTorch,apache-2.0,1,,object-detection;image-classification;transformers;pytorch
+image-classification,Image Classification,10,openai/clip-vit-large-patch14,1180000,2459,0.428,100M-1B,2024-04-19,Transformers;PyTorch,mit,1,2103.00020,image-classification;zero-shot-image-classification;transformers;pytorch;arxiv:2103.00020
+text-to-image,Text to Image,1,stable-diffusion-v1-5/stable-diffusion-v1-5,1800000,10534,,unknown,2025-06-11,Diffusers,creativeml-openrail-m,1,2112.10752,text-to-image;diffusers;stable-diffusion;arxiv:2112.10752
+text-to-image,Text to Image,2,black-forest-labs/FLUX.1-dev,1200000,8094,12,7B-34B,2025-04-01,Diffusers,flux-1-dev-non-commercial,1,,text-to-image;diffusers
+text-to-image,Text to Image,3,black-forest-labs/FLUX.1-schnell,706000,6696,12,7B-34B,2025-04-01,Diffusers,apache-2.0,1,,text-to-image;diffusers
+text-to-image,Text to Image,4,stabilityai/stable-diffusion-xl-base-1.0,526000,7517,3.5,1B-7B,2025-06-11,Diffusers,openrail++,1,2307.01952,text-to-image;diffusers;stable-diffusion-xl;arxiv:2307.01952
+text-to-image,Text to Image,5,CompVis/stable-diffusion-v1-4,360000,7376,,unknown,2024-12-17,Diffusers,creativeml-openrail-m,1,2112.10752,text-to-image;diffusers;stable-diffusion;arxiv:2112.10752
+text-to-image,Text to Image,6,ByteDance/SDXL-Lightning,174000,3190,3.5,1B-7B,2024-11-14,Diffusers,openrail++,1,,text-to-image;diffusers;stable-diffusion-xl
+text-to-image,Text to Image,7,dreamlike-art/dreamlike-photoreal-2.0,164000,690,,unknown,2023-01-24,Diffusers,creativeml-openrail-m,0,,text-to-image;diffusers;stable-diffusion
+text-to-image,Text to Image,8,SG161222/Realistic_Vision_V6.0_B1_noVAE,146000,415,,unknown,2024-01-06,Diffusers,creativeml-openrail-m,0,,text-to-image;diffusers;stable-diffusion
+text-to-image,Text to Image,9,runwayml/stable-diffusion-v1-5,144000,11471,,unknown,2024-11-13,Diffusers,creativeml-openrail-m,1,2112.10752,text-to-image;diffusers;stable-diffusion;arxiv:2112.10752
+text-to-image,Text to Image,10,city96/FLUX.1-dev-gguf,138000,1238,12,7B-34B,2025-04-10,GGUF;Diffusers,unknown,0,,text-to-image;gguf;diffusers

@@ -1,0 +1,92 @@
+﻿source_id,scope,city,source_type,coverage,url,priority,format,main_use,verified_date
+henan_yearbooks,province,ALL,yearbook,2015-2024,https://tjj.henan.gov.cn/tjfw/tjcbw/tjnj/,1,JPG/PDF,population GDP income age education healthcare,2026-07-15
+henan_bulletins,province,ALL,bulletin,annual,https://tjj.henan.gov.cn/tjfw/tjgb/,2,HTML/PDF,province validation and methodology,2026-07-15
+henan_census,province,ALL,census,2020,https://tjj.henan.gov.cn/tjfw/tjsj/pcnj/,2,HTML/PDF,2020 age structure validation,2026-07-15
+zhengzhou_bulletins,city,郑州,bulletin,annual,https://tjj.zhengzhou.gov.cn/tjgb/index.jhtml,2,HTML,precise population and validation,2026-07-15
+zhengzhou_yearbooks,city,郑州,yearbook,recent,https://tjj.zhengzhou.gov.cn/ndsj/index.jhtml,2,HTML/JPG,local historical supplement,2026-07-15
+luoyang_yearbooks,city,洛阳,yearbook,annual,https://lytjj.ly.gov.cn/tjsj/tjnj/,2,mixed,local historical supplement,2026-07-15
+sanmenxia_yearbooks,city,三门峡,yearbook,annual,http://tjj.smx.gov.cn/5380/615677472/797959.html,2,mixed,local historical supplement,2026-07-15
+anyang_yearbooks,city,安阳,yearbook,2011-2025,http://tjj.anyang.gov.cn/2022/11-03/2365128.html,2,mixed,local historical supplement,2026-07-15
+xinxiang_yearbooks,city,新乡,yearbook,2020-2025,http://tjj.xinxiang.gov.cn/xwzx/tjyb/index.html,2,mixed,2020-2021 natural change supplement,2026-07-15
+xuchang_bulletins,city,许昌,bulletin,annual,https://www.xuchang.gov.cn/govxxgk/11411000005747138B/category/001/001002/001002012/001002012002/govlist.html,2,HTML,2020-2021 natural change and validation,2026-07-15
+nanyang_yearbooks,city,南阳,yearbook,2020-2025,https://tj.nanyang.gov.cn/tjfw/tjnj/,2,mixed,2020-2021 natural change supplement,2026-07-15
+nanyang_bulletins,city,南阳,bulletin,annual,https://tj.nanyang.gov.cn/tjfw/tjgb/,2,HTML,precise values and validation,2026-07-15
+shangqiu_bulletins,city,商丘,bulletin,annual,https://tjj.shangqiu.gov.cn/zwgk/fdzdgknr/zdlygk17sqstjj/tjgb17sqstjj,2,HTML,precise values and validation,2026-07-15
+xinyang_yearbooks,city,信阳,yearbook,2018-2025,https://tjj.xinyang.gov.cn/tjzl/tjnj,2,mixed,2020-2021 natural change supplement,2026-07-15
+xinyang_bulletins,city,信阳,bulletin,annual,https://tjj.xinyang.gov.cn/tjzl/tjgb,2,HTML,precise values and validation,2026-07-15
+zhoukou_yearbooks,city,周口,yearbook,2019-2025,https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjsj/tjnj/index.html,2,mixed,2020-2021 natural change supplement,2026-07-15
+zhoukou_bulletins,city,周口,bulletin,annual,https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjsj/tjgb/index.html,2,HTML,precise values and validation,2026-07-15
+henan_resident_population_table,province,ALL,yearbook_table,2013-2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/0303.jpg,1,JPG,resident population by city,2026-07-15
+henan_urban_population_table,province,ALL,yearbook_table,2013-2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/0304.jpg,1,JPG,urban resident population by city,2026-07-15
+henan_vital_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/0406.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/0406.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+henan_vital_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/0306.jpg,1,JPG,birth death and natural growth rates,2026-07-16
+zhengzhou_vital_2020_2021,city,郑州,bulletin,2020-2021,https://tjj.zhengzhou.gov.cn/tjgb/6317136.jhtml,1,HTML,2020-2021 vital rates and comparison,2026-07-16
+luoyang_vital_2021,city,洛阳,bulletin,2021,https://www.ly.gov.cn/2022/05-13/28903.html,1,HTML,2021 vital rates,2026-07-16
+sanmenxia_vital_2021,city,三门峡,bulletin,2021,http://tjj.smx.gov.cn/328/616105152/1013200.html,1,HTML,2021 vital rates,2026-07-16
+anyang_vital_2020_2021,city,安阳,yearbook,2020-2021,https://tjj.anyang.gov.cn/2022/11-03/2365128.html,1,XLS,2020-2021 vital rates,2026-07-16
+xinxiang_vital_2021,city,新乡,bulletin,2021,https://www.xinxiang.gov.cn/zjxx/sjfb/tjgb/10752240.html,1,HTML,2021 vital rates,2026-07-16
+xuchang_vital_2021,city,许昌,bulletin,2021,https://www.xuchang.gov.cn/xcsrmzfsjfb/037003/20220411/8f5eb835-d5a0-4aa7-8151-53ed37ec73b5.html,1,HTML,2021 vital rates,2026-07-16
+nanyang_vital_2021,city,南阳,yearbook,2021,https://oss.nanyang.gov.cn/wcm.files/upload/CMSabc/202303/202303271012007.pdf,1,PDF,2021 vital rates,2026-07-16
+shangqiu_vital_2021,city,商丘,bulletin,2021,https://shangqiu.gov.cn/sj/sqstjgb/content_127714,1,HTML,2021 vital rates,2026-07-16
+zhoukou_vital_2021,city,周口,bulletin,2021,http://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/tjsj/tjgb/article155e8e6276fc4cab8c2f7967c93b6e18.html,1,HTML/DOCX,2021 vital rates,2026-07-16
+xinyang_vital_2021,city,信阳,bulletin,2021,https://tjj.xinyang.gov.cn/2022/04-07/99009.html,1,HTML,2021 vital rates,2026-07-16
+henan_gdp_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/0309.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/0309.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/0209.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/0208.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/0209.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2020,province,ALL,yearbook_table,2020,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2021nj/zk/html/0210.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2021,province,ALL,yearbook_table,2021,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2022/zk/html/0210.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/0210.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/0210.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_gdp_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/0210.jpg,1,JPG,city GDP and per capita GDP,2026-07-18
+henan_income_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/1103.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/1103.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2020,province,ALL,yearbook_table,2020,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2021nj/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2021,province,ALL,yearbook_table,2021,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2022/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_income_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/1003.jpg,1,JPG,resident disposable income per capita,2026-07-18
+henan_college_students_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/2321.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/2411.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2015,province,ALL,yearbook_table,2015,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2016/zk/html/2412.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/2321.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/2411.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2016,province,ALL,yearbook_table,2016,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2017/zk/html/2412.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/2221.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/2311.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2017,province,ALL,yearbook_table,2017,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2018/zk/html/2312.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/2219.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/2311.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2018,province,ALL,yearbook_table,2018,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2019/zk/html/2312.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/2219.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/2311.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2019,province,ALL,yearbook_table,2019,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2020nj/zk/html/2312.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2020,province,ALL,yearbook_table,2020,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2021nj/zk/html/2219.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2020,province,ALL,yearbook_table,2020,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2021nj/zk/html/2311.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2020,province,ALL,yearbook_table,2020,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2021nj/zk/html/2312.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2021,province,ALL,yearbook_table,2021,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2022/zk/html/2214.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2021,province,ALL,yearbook_table,2021,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2022/zk/html/2309.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2021,province,ALL,yearbook_table,2021,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2022/zk/html/2310.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/2214.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/2309.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2022,province,ALL,yearbook_table,2022,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2023nj/zk/html/2310.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/2114.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/2209.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2023,province,ALL,yearbook_table,2023,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2024nj/zk/html/2210.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+henan_college_students_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/2214.jpg,1,JPG,college students by city,2026-07-18
+henan_healthcare_beds_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/2309.jpg,1,JPG,healthcare beds by city,2026-07-18
+henan_physicians_2024,province,ALL,yearbook_table,2024,https://oss.henan.gov.cn/sbgt-wztipt/attachment/hntjj/hntj/lib/tjnj/2025/zk/html/2310.jpg,1,JPG,licensed assistant physicians by city,2026-07-18
+zhengzhou_population_text_2024,city,郑州,official_report,2024,https://tjj.zhengzhou.gov.cn/fxtj/9301964.jhtml,1,HTML,population text analysis,2026-07-18
+nanyang_bulletin_text_2024,city,南阳,statistical_bulletin,2024,https://www.nanyang.gov.cn/2025/04-14/1032834.html,1,HTML,population text analysis,2026-07-18
+zhoukou_population_text_2024,city,周口,official_report,2024,https://tjj.zhoukou.gov.cn/sitesources/tjj/page_pc/tjfw/zxfbyjd/article6756be07d5964fd49898166af110285f.html,1,HTML,population text analysis,2026-07-18
+sanmenxia_bulletin_text_2024,city,三门峡,statistical_bulletin,2024,https://www.smx.gov.cn/10486/617151456/2040853.html,1,HTML,population text analysis,2026-07-18

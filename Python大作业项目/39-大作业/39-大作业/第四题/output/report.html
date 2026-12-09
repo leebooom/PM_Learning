@@ -1,0 +1,328 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>AI 招聘数据分析报告</title>
+  <style>
+    body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 24px; color: #111827; line-height: 1.6; }
+    h1, h2 { margin: 18px 0 10px; }
+    .meta { color: #4b5563; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 24px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 14px; background: #f9fafb; }
+    .card .v { font-size: 26px; font-weight: 700; }
+    .card .t { color: #6b7280; font-size: 13px; }
+    .chart { margin: 16px 0 26px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; background: white; }
+    table.table { border-collapse: collapse; width: 100%; margin: 8px 0 18px; }
+    table.table th, table.table td { border-bottom: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+    .small { font-size: 13px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>AI 招聘数据分析报告</h1>
+  <div class="meta">数据源：公开 AI Dev Jobs API（真实招聘数据，非模拟）</div>
+
+  <div class="grid">
+    <div class="card"><div class="v">500</div><div class="t">抓取岗位数</div></div>
+    <div class="card"><div class="v">500</div><div class="t">带薪资岗位数</div></div>
+    <div class="card"><div class="v">229475</div><div class="t">薪资中位数（美元/年）</div></div>
+    <div class="card"><div class="v">44</div><div class="t">城市数量</div></div>
+  </div>
+
+  <h2>核心结论</h2>
+  <ul>
+    <li>本次共抓取 500 条真实岗位数据，其中 500 条带薪资字段。</li><li>样本里最常见城市是 San Francisco，最常见技能标签是 rag。</li><li>数据源来自公开 AI Dev Jobs API，不包含模拟或编造岗位。</li><li>岗位方向数量最多的三类是 平台/基础设施、研究/训练、应用/大模型。</li><li>薪资中位数最高的方向是 研究/训练，中位数约 244000 美元/年。</li><li>不少岗位描述没有直接写学历要求，报告里保留为“未明确”，不做补造。</li>
+  </ul>
+
+  <h2>图表分析</h2>
+  <div class="chart"><img src="charts/city_counts.svg" alt="top cities" style="width:100%;height:auto;"></div>
+  <div class="chart"><img src="charts/skill_counts.svg" alt="top skills" style="width:100%;height:auto;"></div>
+  <div class="chart"><img src="charts/direction_salary.svg" alt="direction salary" style="width:100%;height:auto;"></div>
+  <div class="chart"><img src="charts/level_counts.svg" alt="level counts" style="width:100%;height:auto;"></div>
+
+  <h2>技能需求 Top 10</h2>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>name</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>rag</td>
+      <td>324</td>
+    </tr>
+    <tr>
+      <td>llm</td>
+      <td>301</td>
+    </tr>
+    <tr>
+      <td>agents</td>
+      <td>285</td>
+    </tr>
+    <tr>
+      <td>python</td>
+      <td>269</td>
+    </tr>
+    <tr>
+      <td>vision</td>
+      <td>257</td>
+    </tr>
+    <tr>
+      <td>distributed-systems</td>
+      <td>135</td>
+    </tr>
+    <tr>
+      <td>aws</td>
+      <td>132</td>
+    </tr>
+    <tr>
+      <td>fine-tuning</td>
+      <td>114</td>
+    </tr>
+    <tr>
+      <td>pytorch</td>
+      <td>111</td>
+    </tr>
+    <tr>
+      <td>kubernetes</td>
+      <td>95</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>城市分布 Top 10</h2>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>name</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>San Francisco</td>
+      <td>155</td>
+    </tr>
+    <tr>
+      <td>Remote (US)</td>
+      <td>56</td>
+    </tr>
+    <tr>
+      <td>New York</td>
+      <td>43</td>
+    </tr>
+    <tr>
+      <td>Mountain View</td>
+      <td>32</td>
+    </tr>
+    <tr>
+      <td>United States</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>Palo Alto</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Seattle</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Boston</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Sunnyvale</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>Costa Mesa</td>
+      <td>14</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>岗位方向薪资</h2>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>direction</th>
+      <th>count</th>
+      <th>median</th>
+      <th>mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>研究/训练</td>
+      <td>116</td>
+      <td>244000.0</td>
+      <td>279717.306034</td>
+    </tr>
+    <tr>
+      <td>通用AI</td>
+      <td>13</td>
+      <td>238000.0</td>
+      <td>239873.076923</td>
+    </tr>
+    <tr>
+      <td>平台/基础设施</td>
+      <td>188</td>
+      <td>237262.5</td>
+      <td>255723.231383</td>
+    </tr>
+    <tr>
+      <td>多模态/语音视觉</td>
+      <td>53</td>
+      <td>222000.0</td>
+      <td>233828.877358</td>
+    </tr>
+    <tr>
+      <td>应用/大模型</td>
+      <td>115</td>
+      <td>212000.0</td>
+      <td>214168.808696</td>
+    </tr>
+    <tr>
+      <td>产品/管理</td>
+      <td>15</td>
+      <td>208250.0</td>
+      <td>220993.333333</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>经验等级薪资</h2>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>experience_level</th>
+      <th>count</th>
+      <th>median</th>
+      <th>mean</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>junior</td>
+      <td>20</td>
+      <td>170000.0</td>
+      <td>162245.000000</td>
+    </tr>
+    <tr>
+      <td>lead</td>
+      <td>187</td>
+      <td>268332.5</td>
+      <td>281032.839572</td>
+    </tr>
+    <tr>
+      <td>mid</td>
+      <td>46</td>
+      <td>176000.0</td>
+      <td>171649.326087</td>
+    </tr>
+    <tr>
+      <td>principal</td>
+      <td>49</td>
+      <td>305000.0</td>
+      <td>346657.367347</td>
+    </tr>
+    <tr>
+      <td>senior</td>
+      <td>198</td>
+      <td>218250.0</td>
+      <td>218680.037879</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>学历和经验要求</h2>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>name</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>未明确</td>
+      <td>285</td>
+    </tr>
+    <tr>
+      <td>本科</td>
+      <td>86</td>
+    </tr>
+    <tr>
+      <td>博士</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>硕士</td>
+      <td>43</td>
+    </tr>
+    <tr>
+      <td>大专</td>
+      <td>9</td>
+    </tr>
+  </tbody>
+</table>
+  <table class="dataframe table">
+  <thead>
+    <tr style="text-align: left;">
+      <th>name</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5年+</td>
+      <td>86</td>
+    </tr>
+    <tr>
+      <td>8-12年</td>
+      <td>62</td>
+    </tr>
+    <tr>
+      <td>5-8年</td>
+      <td>62</td>
+    </tr>
+    <tr>
+      <td>8年+</td>
+      <td>52</td>
+    </tr>
+    <tr>
+      <td>3年+</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>10年+</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <td>4年+</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>7年+</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <td>6年+</td>
+      <td>23</td>
+    </tr>
+    <tr>
+      <td>10年以上</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+
+  <h2>薪资预测</h2>
+  <p>模型：对数薪资 + 线性回归（numpy 最小二乘）</p>
+  <p>测试集 MAE：41835 美元/年，RMSE：55696 美元/年，R²：0.577</p>
+  <p class="small">说明：使用岗位方向、经验等级、城市、工作方式、标签数量和技能标签做了一个朴素线性回归模型，目标是估计薪资区间中位数。</p>
+</body>
+</html>

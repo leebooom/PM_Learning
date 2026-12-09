@@ -1,0 +1,4 @@
+﻿task_name,model_count,pearson_log,spearman_rank
+Image Classification,100,0.5415,0.4154
+Text Generation,100,0.2081,0.2555
+Text to Image,100,0.3228,0.3086

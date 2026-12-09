@@ -1,0 +1,17 @@
+﻿task_name,framework,count,rate
+Image Classification,Transformers,98,0.3577
+Image Classification,PyTorch,87,0.3175
+Image Classification,timm,69,0.2518
+Image Classification,TensorFlow,12,0.0438
+Image Classification,JAX,4,0.0146
+Image Classification,ONNX,4,0.0146
+Text Generation,Transformers,87,0.6692
+Text Generation,PyTorch,19,0.1462
+Text Generation,Unknown,11,0.0846
+Text Generation,JAX,5,0.0385
+Text Generation,TensorFlow,5,0.0385
+Text Generation,ONNX,3,0.0231
+Text to Image,Diffusers,85,0.8252
+Text to Image,Unknown,13,0.1262
+Text to Image,ONNX,3,0.0291
+Text to Image,Transformers,2,0.0194
